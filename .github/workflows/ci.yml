@@ -27,4 +27,8 @@ jobs:
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
+      # The runner image ships Google Chrome, so nothing is downloaded.
+      - run: npm test
+        env:
+          PLAYWRIGHT_CHROME_EXECUTABLE: /usr/bin/google-chrome
       - run: npm run check:deploy

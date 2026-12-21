@@ -30,7 +30,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 - The CSP in `public/_headers` blocks inline styles. Never add a `<style>` element, a `style=` attribute (SVGs included), or Astro's image `layout` option. Use `widths` and `sizes`. Keep `build.inlineStylesheets: "never"`.
 - Fonts are bundled from npm, never loaded from another host.
 - Every page has a canonical link to the apex, because www serves the same pages. Do not redirect www: a browser refuses a redirect when it updates a service worker.
-- `public/sw.js` (not written yet) must retire the old planner's service worker before cutover. The site registers no service worker of its own.
+- `public/sw.js` retires the old planner's service worker. Never remove or redirect it, or let it be cached, for at least 12 months after cutover. The site registers no service worker of its own.
 - Never read or delete the old planner's saved data.
 - `wrangler.jsonc` gets the barefootdive.app routes only in the cutover pull request.
 - Images ship as AVIF and WebP with fixed dimensions and alt text. The phone home page stays under 500 KB.
@@ -47,6 +47,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 
 - Every change: `npm run check`.
 - Headers, CSP, or Wrangler configuration: also `npm run check:deploy`.
+- `public/sw.js`, `public/_headers`, or any script: also `npm test`, after a build. Set `PLAYWRIGHT_CHROME_EXECUTABLE` to use an installed Chrome.
 - Layout: look at 375, 768, and 1280 px.
 
 ## Agents
