@@ -1,55 +1,139 @@
-/* Badge palette: navy, teal, sand, rope gold. A starting set; wave 1 owns the full design system. */
+/* Design tokens, taken from the family badge: navy field, teal water, sand rock, gold rope, cream paper.
+   Navy sections hold the apps; paper sections hold everything you read. */
 :root {
-  color-scheme: dark;
-  --bg: #071c2c;
-  --surface: #0d2739;
-  --line: #2a4a60;
-  --line-strong: #6f93a8;
-  --text: #f4ead6;
-  --text-muted: #c3cdd0;
-  --gold: #dcae66;
-  --gold-ink: #14202a;
-  --teal: #6fc3cf;
-  --measure: 40rem;
+  color-scheme: light;
+  --navy: #0e2d42;
+  --navy-deep: #071f33;
+  --teal: #14566b;
+  --gold: #e3b873;
+  --gold-hover: #efcb8f;
+  --paper: #fbf8f0;
+  --paper-2: #f1eadb;
+  --ink: #0e2d42;
+  --ink-muted: #44586a;
+  --on-navy: #fbf8f0;
+  --on-navy-muted: #c4d0d8;
+  --link: #0f5a72;
+  --line: #d5c8ad;
+  --control-line: #6b7a86;
+  --focus: #0f5a72;
+
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
   --page: 72rem;
+  --measure: 38rem;
+  --gap: clamp(1.25rem, 3vw, 2rem);
+  --section: clamp(3rem, 7vw, 5.5rem);
 }
+
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif; }
-h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.25rem, 7vw, 4rem); }
-h2 { font-size: 1.75rem; }
-p { margin: 0; max-width: var(--measure); }
-a { color: var(--teal); text-underline-offset: 0.2em; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+html { -webkit-text-size-adjust: 100%; background: var(--navy); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 8vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
+h3 { font-size: 1.625rem; }
+p { max-width: var(--measure); text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
 .wrap { width: min(100% - 2.5rem, var(--page)); margin-inline: auto; }
-.skip { position: absolute; left: -999rem; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: 0.75rem 1rem; }
-.site-header { border-bottom: 1px solid var(--line); }
-.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: 0.5rem; }
-.brand { color: var(--text); font-weight: 600; text-decoration: none; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.site-header a { display: inline-flex; align-items: center; min-height: 44px; }
-.site-header nav a { color: var(--text-muted); }
-.site-header a[aria-current] { color: var(--gold); }
-main { padding-block: clamp(2.5rem, 8vw, 5.5rem); }
-.intro { display: grid; gap: 1.25rem; margin-bottom: 3.5rem; }
-.lead { font-size: 1.25rem; color: var(--text-muted); }
-.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); padding: 0; margin: 0; list-style: none; }
-.card { display: flex; flex-direction: column; gap: 0.85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; }
-.mark { display: inline-block; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 0.5rem; font-size: 0.875rem; font-weight: 400; vertical-align: middle; }
-.notice { color: var(--text-muted); font-size: 0.9375rem; border-top: 1px solid var(--line); padding-top: 0.85rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: auto; padding-top: 0.5rem; }
-.actions a { display: inline-flex; align-items: center; min-height: 44px; }
-.button { background: var(--gold); color: var(--gold-ink); padding-inline: 1.1rem; border-radius: 4px; font-weight: 600; text-decoration: none; }
-.detail { display: grid; gap: 2.5rem; }
-.detail section { display: grid; gap: 0.85rem; }
-.detail ul { margin: 0; padding-left: 1.2rem; max-width: var(--measure); }
-.moved { display: none; }
+.section { padding-block: var(--section); }
+.stack { display: grid; gap: 1rem; justify-items: start; }
+.lead { font-size: clamp(1.125rem, 2vw, 1.3125rem); line-height: 1.5; }
+.skip { position: absolute; left: -999rem; z-index: 1; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.75rem 1rem; }
+
+/* Navy band, closed by the badge's rope. */
+.navy { --focus: var(--gold); background: var(--navy); color: var(--on-navy); }
+.navy .lead { color: var(--on-navy-muted); max-width: 44rem; }
+.hero-text a:not(.button) { color: var(--gold); }
+.rope { height: 14px; background: var(--navy) url("../assets/rope.svg") repeat-x center / 22px 14px; }
+
+/* Header */
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem; }
+.site-header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.site-header .brand { font: 600 1.5rem/1 var(--display); color: var(--on-navy); }
+.site-header nav { display: flex; gap: 0 1.5rem; }
+.site-header nav a { color: var(--on-navy-muted); border-block: 2px solid transparent; }
+.site-header nav a:hover { color: var(--on-navy); }
+.site-header nav a[aria-current] { color: var(--on-navy); border-bottom-color: var(--gold); }
+
+/* Buttons and link rows */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 1.25rem; border-radius: 4px; background: var(--gold); color: var(--navy-deep); font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--gold-hover); }
+.paper-button { background: var(--navy); color: var(--on-navy); }
+.paper-button:hover { background: var(--teal); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+.actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Home: the launchpad */
+.launch { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem); }
+.launch .intro { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.cards { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); padding: 0; list-style: none; }
+.card { --focus: var(--link); display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border-radius: 6px; overflow: hidden; }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card h2 { font-size: 2rem; }
+.card-body { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; padding: 1.25rem 1.25rem 1rem; }
+.card .actions { margin-top: auto; padding-top: 0.5rem; }
+.card a:not(.button) { color: var(--link); }
+.mark { display: inline-block; border: 1px solid currentColor; border-radius: 3px; padding: 0.2em 0.5em; font: 500 0.875rem/1.2 var(--body); vertical-align: middle; }
+.notice { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+.navy .hero-text .notice { color: var(--on-navy-muted); border-left: 3px solid var(--gold); padding-left: 1rem; }
+
+/* Home: where each app fits */
+.fits picture { display: block; margin-block: 1.75rem 1.25rem; }
+.fits picture img { width: 100%; border-radius: 6px; }
+.steps { display: grid; gap: 0.75rem var(--gap); padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 1.75rem 1fr; align-items: baseline; }
+.steps .number { font: 600 1.375rem/1 var(--display); color: var(--link); }
+.steps strong { font-weight: 600; color: var(--ink); }
+.steps span + span { color: var(--ink-muted); }
+@media (min-width: 44rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
+
+/* Home: releases */
+.releases { background: var(--paper-2); }
+.releases table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; }
+.releases :is(th, td) { padding: 0.5rem 1rem 0.5rem 0; text-align: left; font-weight: 400; border-top: 1px solid var(--line); }
+.releases tbody th { font-weight: 600; }
+.releases td { font-variant-numeric: tabular-nums; }
+.releases td a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* App page */
+.app-hero { display: grid; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem); align-items: center; }
+.app-hero .stack { gap: 1.25rem; }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 30rem; }
+.phones img { width: 100%; border: 5px solid var(--navy-deep); border-radius: 22px; outline: 1px solid var(--control-line); }
+.phones picture:last-child { margin-top: 2.5rem; }
+.app-body { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.features { padding: 0; margin-top: 1.25rem; list-style: none; border-bottom: 1px solid var(--line); }
+.features li { padding-block: 0.8rem; border-top: 1px solid var(--line); }
+.facts { display: grid; gap: 1.5rem; }
+.facts dt { font: 600 1.375rem/1.2 var(--display); }
+.facts dd { margin-top: 0.25rem; }
+.facts ul { padding: 0; list-style: none; }
+.facts li a { display: inline-flex; align-items: center; min-height: 44px; }
+.detail { background: var(--paper-2); }
+.detail figure { display: grid; gap: 1rem; max-width: 56rem; margin-inline: auto; }
+.detail img { width: 100%; border-radius: 6px; }
+.detail figcaption { color: var(--ink-muted); }
+@media (min-width: 52rem) {
+  .app-hero { grid-template-columns: 1.1fr 0.9fr; }
+  .phones { justify-self: end; }
+  .app-body { grid-template-columns: 1.4fr 1fr; }
+}
+
+.not-found { min-height: 50vh; align-content: center; }
+
 /* An old Barefoot Dive home-screen icon opens this site in its own window. A browser tab never does. */
+.moved { display: none; }
 @media (display-mode: standalone) {
-  .moved { display: block; background: var(--gold); color: var(--gold-ink); padding-block: 1rem; }
+  .moved { --focus: var(--navy-deep); display: block; background: var(--gold); color: var(--navy-deep); padding-block: 1rem; }
   .moved a { color: inherit; font-weight: 600; }
 }
-.site-footer p { max-width: var(--page); }
-.site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--text-muted); }
+
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 2rem; }
+.site-footer p { color: var(--on-navy-muted); max-width: none; }

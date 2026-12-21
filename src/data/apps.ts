@@ -13,6 +13,8 @@ export interface AppInfo {
   /** Wording fixed by the owner. scripts/check-dist.mjs fails the build if it changes. */
   notice?: string;
   store?: { label: string; url: string };
+  /** Pages that exist today, checked against the app's repository. */
+  links: { label: string; url: string }[];
 }
 
 export const apps: AppInfo[] = [
@@ -22,6 +24,10 @@ export const apps: AppInfo[] = [
     summary: "Plans open-circuit and CCR dives, including gas use and reserves.",
     url: "https://planner.barefootdive.app/",
     repo: "https://github.com/jkowall/Barefoot-Dive",
+    links: [
+      { label: "Changelog", url: "https://github.com/jkowall/Barefoot-Dive/blob/main/CHANGELOG.md" },
+      { label: "Report a problem", url: "https://github.com/jkowall/Barefoot-Dive/issues" },
+    ],
     platforms: "Web. The iOS and Android apps aren't in app stores yet.",
     features: [
       "Open-circuit and CCR plans with gradient factors, travel and deco gases, and bailout",
@@ -40,6 +46,11 @@ export const apps: AppInfo[] = [
     summary: "Nitrox and trimix blending for divers and fill stations.",
     url: "https://trimix-blender.com/",
     repo: "https://github.com/jkowall/Barefoot-Blender",
+    links: [
+      { label: "Changelog", url: "https://github.com/jkowall/Barefoot-Blender/blob/main/CHANGELOG.md" },
+      { label: "Support", url: "https://trimix-blender.com/support/" },
+      { label: "Privacy", url: "https://trimix-blender.com/privacy/" },
+    ],
     platforms: "Web, iPhone, and iPad. The iPhone and iPad app requires an annual subscription. The web app does not.",
     features: [
       "Partial pressure blending with bleed-down steps",
@@ -57,6 +68,12 @@ export const apps: AppInfo[] = [
     summary: "A checklist for the Dive Rite O2ptima CM chest-mount rebreather.",
     url: "https://choptima.barefootdive.app/",
     repo: "https://github.com/jkowall/Barefoot-Choptima",
+    links: [
+      { label: "Changelog", url: "https://github.com/jkowall/Barefoot-Choptima/blob/main/CHANGELOG.md" },
+      { label: "User guide", url: "https://jkowall.github.io/Barefoot-Choptima/" },
+      { label: "Support", url: "https://choptima.barefootdive.app/support/" },
+      { label: "Privacy", url: "https://choptima.barefootdive.app/privacy/" },
+    ],
     mark: "Preview",
     platforms: "Web. The iOS and Android apps aren't in app stores yet.",
     features: [

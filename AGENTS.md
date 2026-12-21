@@ -36,6 +36,13 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 - Images ship as AVIF and WebP with fixed dimensions and alt text. The phone home page stays under 500 KB.
 - Motion is CSS only and stops under `prefers-reduced-motion`.
 
+## Design
+
+- Tokens are at the top of `src/styles/global.css`. Take every color from them.
+- Navy sections hold the apps and their buttons. Paper sections hold the reading. The rope from the badge closes each navy section.
+- Headings use Barlow Condensed, close to the badge's lower lettering. Text uses IBM Plex Sans.
+- Screenshots are real captures with example data, listed in `src/data/images.ts` with their alt text. Recapture them when an app's screens change, and never edit what they show.
+
 ## Verification
 
 - Every change: `npm run check`.
