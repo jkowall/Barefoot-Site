@@ -1,14 +1,20 @@
 ---
+import { Picture } from "astro:assets";
 import type { AppInfo } from "../data/apps";
+import { images } from "../data/images";
 interface Props { app: AppInfo }
 const { app } = Astro.props;
+const { card, detail } = images[app.slug];
 ---
 <li class="card">
-  <h2>{app.name} {app.mark && <span class="mark">{app.mark}</span>}</h2>
-  <p>{app.summary}</p>
-  {app.notice && <p class="notice">{app.notice}</p>}
-  <div class="actions">
-    <a class="button" href={app.url}>Open the web app</a>
-    <a href={`/${app.slug}/`} aria-label={`About ${app.name}`}>About this app</a>
+  <Picture src={card} alt={detail.alt} formats={["avif", "webp"]} fallbackFormat="webp" widths={[380, 560, 760]} sizes="(min-width: 64rem) 23rem, (min-width: 42rem) 45vw, 92vw" loading="eager" />
+  <div class="card-body">
+    <h2>{app.name} {app.mark && <span class="mark">{app.mark}</span>}</h2>
+    <p>{app.summary}</p>
+    {app.notice && <p class="notice">{app.notice}</p>}
+    <div class="actions">
+      <a class="button paper-button" href={app.url} aria-label={`Open the web app: ${app.name}`}>Open the web app</a>
+      <a href={`/${app.slug}/`} aria-label={`About this app: ${app.name}`}>About this app</a>
+    </div>
   </div>
 </li>

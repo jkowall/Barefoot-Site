@@ -1,6 +1,7 @@
 ---
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/barlow-condensed/latin-600.css";
 import "../styles/global.css";
 import { apps } from "../data/apps";
 
@@ -20,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#071c2c" />
+    <meta name="theme-color" content="#0e2d42" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
@@ -32,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         Open <a href="https://planner.barefootdive.app/">planner.barefootdive.app</a> in your browser and add it to your home screen.
       </p>
     </aside>
-    <header class="site-header">
+    <header class="site-header navy">
       <div class="wrap">
         <a class="brand" href="/">Barefoot dive apps</a>
         <nav aria-label="Apps">
@@ -44,9 +45,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </nav>
       </div>
     </header>
-    <main id="main" class="wrap"><slot /></main>
-    <footer class="site-footer">
-      <p class="wrap">Built by Jonah Kowall. All three apps are open source.</p>
+    <main id="main"><slot /></main>
+    <div class="rope"></div>
+    <footer class="site-footer navy">
+      <div class="wrap"><p>Built by Jonah Kowall. All three apps are open source.</p></div>
     </footer>
   </body>
 </html>
