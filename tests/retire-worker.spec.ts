@@ -141,7 +141,8 @@ test("a window on an old address with a fragment moves to the home page, once", 
   await expect(page).toHaveURL(`${origin}/`);
   let loads = 0;
   page.on("load", () => { loads += 1; });
-  await page.waitForTimeout(1000);
+  // Longer than the worker waits before it looks again, so a second move would show.
+  await page.waitForTimeout(3000);
   expect(loads).toBe(0);
 });
 
@@ -178,6 +179,7 @@ for (const step of ["caches.keys", "caches.delete", "registration.unregister", "
         registration: { unregister: run("registration.unregister", true) },
         clients: { matchAll: run("clients.matchAll", windows) },
       },
+      setTimeout: (resolve: () => void) => setTimeout(resolve, 0),
     });
     let work: Promise<unknown> = Promise.reject(new Error("the worker has no activate step"));
     work.catch(() => undefined);
