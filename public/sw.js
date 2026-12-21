@@ -2,7 +2,7 @@
 //
 // Browsers that opened the planner here still answer visits from its cache, so they would never see
 // this site. They check /sw.js for an update, find this file, and run it once: it deletes the cached
-// planner, removes itself, and reloads any open window from the network.
+// planner, removes itself, and moves any open window to the home page.
 //
 // It never touches localStorage or IndexedDB: old plans and Tank Bank records stay where they are.
 // No page on this site registers a service worker.
@@ -13,14 +13,16 @@ self.addEventListener("install", () => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    (async () => {
-      const names = await caches.keys();
-      await Promise.all(names.map((name) => caches.delete(name)));
-      await self.registration.unregister();
-      const windows = await self.clients.matchAll({ type: "window" });
-      // One window that refuses to reload must not stop the others.
-      await Promise.allSettled(windows.map((client) => client.navigate(client.url)));
-    })(),
-  );
+  event.waitUntil(retire());
 });
+
+// Activation runs once, so a step that fails must not stop the steps after it.
+async function retire() {
+  const names = await caches.keys().catch(() => []);
+  await Promise.allSettled(names.map((name) => caches.delete(name)));
+  await self.registration.unregister().catch(() => false);
+  const windows = await self.clients.matchAll({ type: "window" }).catch(() => []);
+  // The old planner answered every address here, so its windows go to the home page. Safari before 16
+  // refuses. There the old planner reloads itself, because it does that when a new worker is active.
+  await Promise.allSettled(windows.map(async (client) => client.navigate("/")));
+}

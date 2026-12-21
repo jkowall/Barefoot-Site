@@ -27,7 +27,8 @@ jobs:
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
-      # The runner image ships Google Chrome, so nothing is downloaded.
+      # The runner image ships Google Chrome. Firefox and WebKit are downloaded.
+      - run: npx playwright install --with-deps firefox webkit
       - run: npm test
         env:
           PLAYWRIGHT_CHROME_EXECUTABLE: /usr/bin/google-chrome

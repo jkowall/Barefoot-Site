@@ -55,7 +55,7 @@ export const apps: AppInfo[] = [
     features: [
       "Partial pressure blending with bleed-down steps",
       "GERG-2008 for real-gas pressure calculations, or ideal gas calculations for training",
-      "Top-off projections and multi-gas fills from up to six sources",
+      "Top-off projections, and fills that use up to three gases picked from six sources",
       "Fill cost, tank conversion, and blend history",
       "A training mode that shows the calculations worked by hand",
     ],
