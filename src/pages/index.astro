@@ -3,6 +3,18 @@ import Base from "../layouts/Base.astro";
 import AppCard from "../components/AppCard.astro";
 import { apps } from "../data/apps";
 import { releases } from "../data/releases";
+import { getImage } from "astro:assets";
+import heroWide from "../assets/hero-wide.jpg";
+import heroPhone from "../assets/hero-phone.jpg";
+
+const wide = { src: heroWide, widths: [960, 1440, 1920] };
+const phone = { src: heroPhone, widths: [480, 800, 1122] };
+const [wideAvif, wideWebp, phoneAvif, phoneWebp] = await Promise.all([
+  getImage({ ...wide, format: "avif" }),
+  getImage({ ...wide, format: "webp" }),
+  getImage({ ...phone, format: "avif" }),
+  getImage({ ...phone, format: "webp" }),
+]);
 
 const steps = [
   ["Plan the dive", "Barefoot Planner"],
@@ -13,8 +25,14 @@ const steps = [
 const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 ---
 <Base title="Barefoot dive apps" description="Dive planning, gas blending, and a rebreather checklist. Three web apps that work offline after the first load.">
-  <div class="navy">
+  <div class="navy launchpad">
     <div class="wrap launch">
+      <picture class="scene">
+        <source media="(min-width: 52rem)" type="image/avif" srcset={wideAvif.srcSet.attribute} sizes="100vw" width={heroWide.width} height={heroWide.height} />
+        <source media="(min-width: 52rem)" type="image/webp" srcset={wideWebp.srcSet.attribute} sizes="100vw" width={heroWide.width} height={heroWide.height} />
+        <source type="image/avif" srcset={phoneAvif.srcSet.attribute} sizes="100vw" />
+        <img src={phoneWebp.src} srcset={phoneWebp.srcSet.attribute} sizes="100vw" width={heroPhone.width} height={heroPhone.height} alt="" fetchpriority="high" />
+      </picture>
       <div class="intro stack">
         <h1>Dive planning, gas blending, and a rebreather checklist</h1>
         <p class="lead">All three apps run in your browser and work offline after the first load.</p>
