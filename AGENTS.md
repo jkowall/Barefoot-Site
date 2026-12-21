@@ -41,6 +41,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 - Tokens are at the top of `src/styles/global.css`. Take every color from them.
 - Navy sections hold the apps and their buttons. Paper sections hold the reading. The rope from the badge closes each navy section.
 - Headings use Barlow Condensed, close to the badge's lower lettering. Text uses IBM Plex Sans.
+- The Barefoot Dive badge (`src/assets/badge.png`) stands for the family. The planner has its own badge, used only in its own app. The badge is unreadable below about 48 px, so the browser tab uses the plain shield in `public/favicon.svg`.
 - Screenshots are real captures with example data, listed in `src/data/images.ts` with their alt text. Recapture them when an app's screens change, and never edit what they show.
 
 ## Verification
