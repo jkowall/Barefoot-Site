@@ -1,8 +1,8 @@
 # Barefoot Site
 
-The website for the Barefoot dive apps: Barefoot Planner, Barefoot Blender, and Barefoot Choptima. It is planned for https://barefootdive.app and is not live there yet. That address still serves the planner.
+Website for Barefoot Planner, Barefoot Blender, and Barefoot Choptima. The planned address, https://barefootdive.app, still serves the planner.
 
-Built with [Astro](https://astro.build/) as static HTML, with no JavaScript in the pages.
+[Astro](https://astro.build/) generates static HTML with no JavaScript in the pages.
 
 ## Development
 
@@ -13,9 +13,9 @@ npm run check
 npm run check:deploy
 ```
 
-`npm run check` type-checks, builds, and then checks the built pages for scripts, inline styles, broken internal links, and the required notices. `check:deploy` is a dry run and deploys nothing.
+`npm run check` type-checks and builds the site, then checks the generated pages for scripts, inline styles, broken internal links, and required notices. `check:deploy` is a dry run.
 
-App facts live in `src/data/apps.ts`. Read [AGENTS.md](AGENTS.md) before changing anything.
+App facts are in `src/data/apps.ts`. Read [AGENTS.md](AGENTS.md) before changing anything.
 
 ## License
 
