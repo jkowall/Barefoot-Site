@@ -17,7 +17,7 @@
     "check:dist": "node scripts/check-dist.mjs",
     "check": "npm run typecheck && npm run build && npm run check:dist",
     "check:deploy": "wrangler deploy --dry-run",
-    "test": "playwright test"
+    "test": "playwright test --project=chromium"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",
