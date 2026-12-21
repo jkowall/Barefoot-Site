@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem in Barefoot Planner
+    url: https://github.com/jkowall/Barefoot-Dive/issues
+    about: This repository is only the website. Report a problem in the planner here.
+  - name: Problem in Barefoot Blender
+    url: https://github.com/jkowall/Barefoot-Blender/issues/new/choose
+    about: Report a problem in the gas blending app here.
+  - name: Problem in Barefoot Choptima
+    url: https://github.com/jkowall/Barefoot-Choptima/issues/new/choose
+    about: Report a problem in the checklist app here.
+  - name: Report a security problem
+    url: https://github.com/jkowall/Barefoot-Site/security/advisories/new
+    about: Report it privately. Do not open a public issue for a security problem.
