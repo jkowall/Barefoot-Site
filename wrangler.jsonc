@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "barefoot-site",
+  "compatibility_date": "2026-12-01",
+  // The site is reviewed on workers.dev. The barefootdive.app and www routes are added only in the
+  // cutover pull request: a domain belongs to one Worker at a time, and barefoot-dive holds them now.
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash"
+  }
+}

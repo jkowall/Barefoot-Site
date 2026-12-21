@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import AppCard from "../components/AppCard.astro";
+import { apps } from "../data/apps";
+---
+<Base title="Barefoot dive apps" description="Three apps for technical divers: plan the dive, blend the gas, and build and check the unit.">
+  <div class="intro">
+    <h1>One dive, three apps</h1>
+    <p class="lead">Plan the dive, blend the gas, then build and check the unit. Each app works on its own, and offline once it has loaded.</p>
+  </div>
+  <ul class="cards">
+    {apps.map((app) => <AppCard app={app} />)}
+  </ul>
+</Base>

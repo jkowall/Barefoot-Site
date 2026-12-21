@@ -1,0 +1,15 @@
+---
+import type { AppInfo } from "../data/apps";
+interface Props { app: AppInfo }
+const { app } = Astro.props;
+---
+<li class="card">
+  <p class="job">{app.job}</p>
+  <h2>{app.name} {app.mark && <span class="mark">{app.mark}</span>}</h2>
+  <p>{app.summary}</p>
+  {app.notice && <p class="notice">{app.notice}</p>}
+  <div class="actions">
+    <a class="button" href={app.url}>Open the web app</a>
+    <a href={`/${app.slug}/`} aria-label={`About ${app.name}`}>About this app</a>
+  </div>
+</li>

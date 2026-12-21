@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import { apps, type AppInfo } from "../data/apps";
+
+export function getStaticPaths() {
+  return apps.map((app) => ({ params: { app: app.slug }, props: { app } }));
+}
+interface Props { app: AppInfo }
+const { app } = Astro.props;
+---
+<Base title={`${app.name} | Barefoot dive apps`} description={app.summary}>
+  <div class="intro">
+    <p class="job">{app.job}</p>
+    <h1>{app.name} {app.mark && <span class="mark">{app.mark}</span>}</h1>
+    <p class="lead">{app.summary}</p>
+    <div class="actions">
+      <a class="button" href={app.url}>Open the web app</a>
+      {app.store && <a href={app.store.url}>{app.store.label}</a>}
+    </div>
+    {app.notice && <p class="notice">{app.notice}</p>}
+  </div>
+  <div class="detail">
+    <section>
+      <h2>What it does</h2>
+      <ul>{app.features.map((feature) => <li>{feature}</li>)}</ul>
+    </section>
+    <section>
+      <h2>Where it runs</h2>
+      <p>{app.platforms}</p>
+      <p>The web app works offline after the first load.</p>
+    </section>
+    <section>
+      <h2>Where your data lives</h2>
+      <p>{app.data}</p>
+    </section>
+    <section>
+      <h2>Source code</h2>
+      <p><a href={app.repo}>{app.name} on GitHub</a></p>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,67 @@
+# AGENTS.md: Barefoot Site development guide
+
+Rules for AI assistants working on this repository. Read this file from disk first, then the files your task touches.
+
+## What this is
+
+The website for the Barefoot family of dive apps, planned for barefootdive.app. It is a static Astro site on Cloudflare Workers Static Assets, Worker `barefoot-site`. It is not live: `barefoot-dive` still serves barefootdive.app and www.
+
+| App | Address | Repository |
+| --- | --- | --- |
+| Barefoot Planner (was Barefoot Dive) | planner.barefootdive.app, not live yet | Barefoot-Dive |
+| Barefoot Blender | trimix-blender.com | Barefoot-Blender |
+| Barefoot Choptima | choptima.barefootdive.app | Barefoot-Choptima |
+
+## Content rules
+
+1. Describe only shipped features. Check every claim against the app's README and CHANGELOG. `src/data/apps.ts` is the single source for app facts.
+2. Make no safety, validation, or accuracy claims.
+3. The Choptima card and page carry, verbatim: "not affiliated with or endorsed by Dive Rite; the manufacturer's current checklist is authoritative."
+4. The planner card and page carry, verbatim: "Formerly Barefoot Dive at barefootdive.app. Saved plans and Tank Bank entries from the old address were not carried over."
+5. Link to a store only where the listing is live. Today that is Blender on the App Store.
+6. Nothing may imply that John Bentley endorses an app beyond what he has agreed to. No page about him, and none of his photos or thumbnails, ships without his approval.
+7. Do not invent facts about Jonah. The bio uses only what the owner supplies.
+8. No equipment maker's logo or product photo, and no generated likeness of a real person.
+9. Do not use em dashes in copy or documentation.
+
+## Technical rules
+
+- No client JavaScript, no third-party requests, and no embeds.
+- The CSP in `public/_headers` blocks inline styles. Never add a `<style>` element, a `style=` attribute (SVGs included), or Astro's image `layout` option. Use `widths` and `sizes`. Keep `build.inlineStylesheets: "never"`.
+- Fonts are bundled from npm, never loaded from another host.
+- Every page has a canonical link to the apex, because www serves the same pages. Do not redirect www: a browser refuses a redirect when it updates a service worker.
+- `public/sw.js` (not written yet) must retire the old planner's service worker before cutover. The site registers no service worker of its own.
+- Never read or delete the old planner's saved data.
+- `wrangler.jsonc` gets the barefootdive.app routes only in the cutover pull request.
+- Images ship as AVIF and WebP with fixed dimensions and alt text. The phone home page stays under 500 KB.
+- Motion is CSS only and stops under `prefers-reduced-motion`.
+
+## Verification
+
+- Every change: `npm run check`.
+- Headers, CSP, or Wrangler configuration: also `npm run check:deploy`.
+- Layout: look at 375, 768, and 1280 px.
+
+## Agents
+
+Definitions are in `.claude/agents/` with full model IDs, so an alias cannot fall back to another model. The lead is the main session on `claude-opus-5-6`.
+
+| Agent | Work | Model | Effort |
+| --- | --- | --- | --- |
+| gui-designer | Design system, layouts, diagrams, screenshots, images | `claude-opus-5-6` | high |
+| implementer | `sw.js` and its test, headers, CSP, Astro and Wrangler configuration | `claude-opus-5-6` | high |
+| copywriter | Page copy | `claude-opus-5-6` | medium |
+| spec-builder | CI, browser tests, news sync | `claude-sonnet-5-6` | medium |
+| docs-writer | Documentation and changelog | `claude-sonnet-5-6` | low |
+| mechanic | File copies and mechanical edits | `claude-haiku-5-5` | low |
+
+- Badge and hero art, and the independent review, run in Codex on `gpt-6.3-astra`. The reviewer is read-only and never judges its own art.
+- At most two child agents run at once, with one writer per file group. Child agents do not spawn agents.
+- Work starts from a brief in `documentation/briefs/`. The pull request that implements a brief deletes it.
+- Reviewers do not fix their own findings.
+
+## Boundaries
+
+- Creating or renaming a repository, pushing, opening pull requests, Cloudflare changes, and deploys each need the owner's go-ahead. Child agents never commit or push.
+- `private/` is git-ignored and holds the build plan. Never commit it or quote it in a public file.
+- The owner has final say on art, copy, and the bio.

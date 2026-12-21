@@ -1,0 +1,52 @@
+---
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "../styles/global.css";
+import { apps } from "../data/apps";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+// www serves the same pages, so every page names the apex as canonical.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#071c2c" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="moved" aria-label="Barefoot Planner has moved">
+      <p class="wrap">
+        Barefoot Dive is now Barefoot Planner, at a new address.
+        <a href="https://planner.barefootdive.app/">Open Barefoot Planner</a> in your browser and add it to your home screen from there.
+      </p>
+    </aside>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Barefoot dive apps</a>
+        <nav aria-label="Apps">
+          {apps.map((app) => (
+            <a href={`/${app.slug}/`} aria-current={Astro.url.pathname === `/${app.slug}/` ? "page" : undefined}>
+              {app.name.replace("Barefoot ", "")}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-footer">
+      <p class="wrap">Built by Jonah Kowall. All three apps are open source.</p>
+    </footer>
+  </body>
+</html>

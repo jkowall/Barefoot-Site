@@ -1,0 +1,30 @@
+{
+  "name": "barefoot-site",
+  "version": "0.1.0",
+  "description": "The Barefoot dive apps website",
+  "license": "Apache-2.0",
+  "homepage": "https://barefootdive.app/",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check": "npm run typecheck && npm run build && npm run check:dist",
+    "check:deploy": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "~6.0.3",
+    "wrangler": "^4.176.0"
+  }
+}

@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+playwright-report/
+test-results/
+
+# The build plan, handoff notes, and drafts. Never committed.
+private/
+
+# Local agent state.
+.claude/worktrees/
+.claude/settings.local.json

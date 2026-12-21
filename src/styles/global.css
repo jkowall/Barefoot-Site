@@ -1,0 +1,56 @@
+/* Badge palette: navy, teal, sand, rope gold. A starting set; wave 1 owns the full design system. */
+:root {
+  color-scheme: dark;
+  --bg: #071c2c;
+  --surface: #0d2739;
+  --line: #2a4a60;
+  --line-strong: #6f93a8;
+  --text: #f4ead6;
+  --text-muted: #c3cdd0;
+  --gold: #dcae66;
+  --gold-ink: #14202a;
+  --teal: #6fc3cf;
+  --measure: 40rem;
+  --page: 72rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.25rem, 7vw, 4rem); }
+h2 { font-size: 1.75rem; }
+p { margin: 0; max-width: var(--measure); }
+a { color: var(--teal); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { width: min(100% - 2.5rem, var(--page)); margin-inline: auto; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: 0.75rem 1rem; }
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: 0.5rem; }
+.brand { color: var(--text); font-weight: 600; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-header nav a { color: var(--text-muted); }
+.site-header a[aria-current] { color: var(--gold); }
+main { padding-block: clamp(2.5rem, 8vw, 5.5rem); }
+.intro { display: grid; gap: 1.25rem; margin-bottom: 3.5rem; }
+.lead { font-size: 1.25rem; color: var(--text-muted); }
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); padding: 0; margin: 0; list-style: none; }
+.card { display: flex; flex-direction: column; gap: 0.85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; }
+.job { color: var(--gold); font-weight: 600; }
+.mark { display: inline-block; border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 0.5rem; font-size: 0.875rem; font-weight: 400; vertical-align: middle; }
+.notice { color: var(--text-muted); font-size: 0.9375rem; border-top: 1px solid var(--line); padding-top: 0.85rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: auto; padding-top: 0.5rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.button { background: var(--gold); color: var(--gold-ink); padding-inline: 1.1rem; border-radius: 4px; font-weight: 600; text-decoration: none; }
+.detail { display: grid; gap: 2.5rem; }
+.detail section { display: grid; gap: 0.85rem; }
+.detail ul { margin: 0; padding-left: 1.2rem; max-width: var(--measure); }
+.moved { display: none; }
+/* An old Barefoot Dive home-screen icon opens this site in its own window. A browser tab never does. */
+@media (display-mode: standalone) {
+  .moved { display: block; background: var(--gold); color: var(--gold-ink); padding-block: 1rem; }
+  .moved a { color: inherit; font-weight: 600; }
+}
+.site-footer p { max-width: var(--page); }
+.site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--text-muted); }
