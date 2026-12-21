@@ -17,6 +17,10 @@ npm run check:deploy
 
 App facts are in `src/data/apps.ts`. Read [AGENTS.md](AGENTS.md) before changing anything.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as [SECURITY.md](SECURITY.md) explains.
+
 ## License
 
 Copyright 2026 Jonah Kowall. Licensed under the [Apache License 2.0](LICENSE).
