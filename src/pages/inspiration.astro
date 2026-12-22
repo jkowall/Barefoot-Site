@@ -1,10 +1,17 @@
 ---
+import { Picture } from "astro:assets";
+import john from "../assets/john-bentley.jpg";
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 ---
 <Base title="Inspired by John Bentley | Barefoot dive apps" description="Dive instructor John Bentley inspired the Barefoot dive apps. Find his courses, articles, and videos.">
   <PageHero title="Inspired by John Bentley" art="footprint">I'm <a href="/about/">Jonah Kowall</a>, and John's instruction inspired me to build the Barefoot dive apps. He's a full-time dive instructor and consultant in South Florida.</PageHero>
-  <div class="section wrap prose">
+  <div class="section wrap prose beside">
+    <figure>
+      <Picture src={john} alt="John Bentley smiles in a drysuit and a rebreather beside a tree-lined river." formats={["avif", "webp"]} widths={[360, 776]} sizes="(min-width: 52rem) 22rem, 90vw" loading="lazy" />
+      <figcaption>John Bentley. Photo from <a href="https://barefootbentley.com/about-me/">his website</a>.</figcaption>
+    </figure>
+    <div>
     <h2>How Barefoot Blender began</h2>
     <p>I took a gas blending class with John. I didn't like any of the blending apps, so I told him I'd make one. That became <a href="/blender/">Barefoot Blender</a>.</p>
     <p>John helped test it and gave me feedback. He also <a href="https://www.youtube.com/watch?v=D5ATrgclwYI">showed a test version in a video</a>.</p>
@@ -27,5 +34,6 @@ import PageHero from "../components/PageHero.astro";
       <li><a href="https://barefootbentley.com/contact/">Contact John about training</a></li>
     </ul>
     <p>You can also browse <a href="/learn/">his videos by subject</a>.</p>
+    </div>
   </div>
 </Base>
