@@ -17,7 +17,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - An image and description for each page when it is shared.
 - A page for dive shops and instructors, with a card to print and a QR code for each app, badges, screenshots, and text to reuse.
 - Install, What's new (with an RSS feed), Support, Privacy, and Credits pages, linked from the footer.
-- Engraved art of bare footprints leading into the sea, below the apps on the home page.
+- Engraved art of a barefoot diver walking into the sea, below the apps on the home page.
 - Each app's badge, on its home page card and its own page.
 - The Barefoot Dive badge, large in the header and the footer, and on the home-screen icon, and engraved cave art behind the home page headline.
 - A service worker that removes the old planner from browsers that still hold it at barefootdive.app. Saved plans and Tank Bank records at that address are left alone.

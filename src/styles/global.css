@@ -96,9 +96,9 @@ a:hover { text-decoration-thickness: 2px; }
 .notice { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
 .navy .hero-text .notice { color: var(--on-navy-muted); border-left: 3px solid var(--gold); padding-left: 1rem; }
 
-/* Home: bare footprints lead from the cards to the rope. The art fades into the navy above and beside it. */
+/* Home: a barefoot diver between the cards and the rope. The art fades into the navy above and beside it. */
 .barefoot { position: relative; display: block; margin-top: clamp(-3rem, -3vw, -1.5rem); }
-.barefoot img { width: 100%; height: clamp(11rem, 33vw, 40rem); object-fit: cover; object-position: 70% 100%; mask-image: linear-gradient(transparent, #000 22%); }
+.barefoot img { width: 100%; height: clamp(11rem, 33vw, 40rem); object-fit: cover; object-position: 50% 100%; mask-image: linear-gradient(transparent, #000 22%); }
 
 /* Home: where each app fits */
 .fits picture { display: block; margin-block: 1.75rem 1.25rem; }
