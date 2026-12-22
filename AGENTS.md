@@ -19,7 +19,7 @@ The website for the Barefoot family of dive apps, at barefootdive.app and www. I
 3. The Choptima card and page carry, verbatim: "not affiliated with or endorsed by Dive Rite; the manufacturer's current checklist is authoritative."
 4. The planner card and page carry, verbatim: "Formerly Barefoot Dive at barefootdive.app. Saved plans and Tank Bank entries from the old address were not carried over."
 5. Link to a store only where the listing is live. Today that is Blender on the App Store.
-6. Nothing may imply that John Bentley endorses an app beyond what he has agreed to. He agreed to be featured, as the owner confirmed on 2026-12-21. That covers `/inspiration/`, `/learn/`, and the home page section. His photos and video thumbnails still need his approval. State facts about him only from his own site and channel.
+6. Nothing may imply that John Bentley endorses an app beyond what he has agreed to. He agreed to be featured, as the owner confirmed on 2026-12-21. That covers `/inspiration/`, `/learn/`, and the home page section. He also agreed to the photo from his own website on `/inspiration/`, as the owner confirmed on 2026-12-22. Any other photo of him, and his video thumbnails, still need his approval. State facts about him only from his own site and channel.
 7. Do not invent facts about Jonah. The bio uses only what the owner supplies.
 8. No equipment maker's logo or product photo, and no generated likeness of a real person.
 9. Do not use em dashes in copy or documentation.
