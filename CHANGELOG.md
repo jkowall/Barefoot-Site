@@ -8,5 +8,6 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - The site skeleton: a home page with the three apps, a page per app, and a not-found page.
 - The visual design, in the colors of the family badge, with real screenshots of each app, a drawing of where each app fits, and a latest web releases table.
+- The Barefoot Dive badge, in the header, the footer, and the home-screen icon, and engraved cave art behind the home page headline.
 - A service worker that removes the old planner from browsers that still hold it at barefootdive.app. Saved plans and Tank Bank records at that address are left alone.
 - A build check for scripts, inline styles, broken internal links, and the required notices.

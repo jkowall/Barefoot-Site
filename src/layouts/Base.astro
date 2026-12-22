@@ -3,6 +3,8 @@ import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/barlow-condensed/latin-600.css";
 import "../styles/global.css";
+import { Picture } from "astro:assets";
+import badge from "../assets/badge.png";
 import { apps } from "../data/apps";
 
 interface Props {
@@ -24,6 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="theme-color" content="#0e2d42" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +38,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </aside>
     <header class="site-header navy">
       <div class="wrap">
-        <a class="brand" href="/">Barefoot dive apps</a>
+        <a class="brand" href="/">
+          <Picture src={badge} formats={["avif", "webp"]} width={56} densities={[2, 3]} alt="" loading="eager" />
+          Barefoot dive apps
+        </a>
         <nav aria-label="Apps">
           {apps.map((app) => (
             <a href={`/${app.slug}/`} aria-current={Astro.url.pathname === `/${app.slug}/` ? "page" : undefined}>
@@ -48,7 +54,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main id="main"><slot /></main>
     <div class="rope"></div>
     <footer class="site-footer navy">
-      <div class="wrap"><p>Built by Jonah Kowall. All three apps are open source.</p></div>
+      <div class="wrap">
+        <Picture src={badge} formats={["avif", "webp"]} width={160} densities={[2]} alt="Barefoot Dive badge: a barefoot diver follows a guideline out of a cave." />
+        <p>Built by Jonah Kowall. All three apps are open source.</p>
+      </div>
     </footer>
   </body>
 </html>

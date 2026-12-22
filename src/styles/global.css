@@ -56,7 +56,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Header */
 .site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem; }
 .site-header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.site-header .brand { font: 600 1.5rem/1 var(--display); color: var(--on-navy); }
+.site-header .brand { gap: 0.75rem; font: 600 1.5rem/1 var(--display); color: var(--on-navy); }
 .site-header nav { display: flex; gap: 0 1.5rem; }
 .site-header nav a { color: var(--on-navy-muted); border-block: 2px solid transparent; }
 .site-header nav a:hover { color: var(--on-navy); }
@@ -71,8 +71,18 @@ a:hover { text-decoration-thickness: 2px; }
 .actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Home: the launchpad */
-.launch { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem); }
-.launch .intro { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.launchpad { position: relative; overflow: hidden; }
+.launch { display: grid; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem); }
+.launch > :not(.scene) { position: relative; }
+/* The cave fades into the navy at its edges. On phones it sits between the headline and the cards. */
+.scene { order: 1; margin: -0.25rem -1.25rem -4rem; }
+.scene img { width: 100%; height: 14rem; object-fit: cover; mask-image: linear-gradient(transparent, #000 35%, #000 60%, transparent); }
+.launch .cards { order: 2; }
+@media (min-width: 52rem) {
+  .scene { position: absolute; inset: 0 0 auto; margin: 0; }
+  .scene img { height: clamp(26rem, 43vw, 44rem); object-position: right; mask-image: linear-gradient(to right, transparent 25%, #000 60%), linear-gradient(transparent, #000 14%, #000 55%, transparent); mask-composite: intersect; }
+  .launch .intro { max-width: min(36rem, 46vw); margin-bottom: clamp(3rem, 7vw, 6rem); }
+}
 .cards { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); padding: 0; list-style: none; }
 .card { --focus: var(--link); display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border-radius: 6px; overflow: hidden; }
 .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -135,5 +145,5 @@ a:hover { text-decoration-thickness: 2px; }
   .moved a { color: inherit; font-weight: 600; }
 }
 
-.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 2rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; padding-block: 2.5rem; }
 .site-footer p { color: var(--on-navy-muted); max-width: none; }
