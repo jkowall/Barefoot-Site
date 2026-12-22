@@ -35,7 +35,7 @@ The website for the Barefoot family of dive apps, at barefootdive.app and www. I
 - Every page has a canonical link to the apex, because www serves the same pages. Do not redirect www: a browser refuses a redirect when it updates a service worker.
 - `public/sw.js` retires the old planner's service worker. Never remove or redirect it, or let it be cached, for at least 12 months after cutover. The site registers no service worker of its own.
 - Never read or delete the old planner's saved data.
-- `wrangler.jsonc` holds the barefootdive.app and www routes. A deploy with a route takes that domain from any other Worker.
+- `wrangler.jsonc` holds the barefootdive.app and www routes. A deploy with a route takes that domain from any other Worker. Cloudflare builds and deploys every push to `main`, so a merge is live within minutes.
 - Images ship as AVIF and WebP with fixed dimensions and alt text. The phone home page stays under 500 KB.
 - Motion is CSS only and stops under `prefers-reduced-motion`.
 
