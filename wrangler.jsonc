@@ -10,6 +10,8 @@
   ],
   "workers_dev": false,
   "preview_urls": true,
+  // Workers Builds makes a preview of each pull request, and its command needs this block.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
