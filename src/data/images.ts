@@ -23,8 +23,8 @@ export const images: Record<AppInfo["slug"], { card: ImageMetadata; detail: Shot
       caption: "Depth profile for an example open-circuit plan on trimix 18/45: 131 ft for 25 minutes.",
     },
     phones: [
-      { src: plannerPhone1, alt: "Planner on a phone, showing a calculated plan with runtime, decompression time, and maximum depth." },
-      { src: plannerPhone2, alt: "Planner on a phone, showing the depth profile and the time spent in each phase." },
+      { src: plannerPhone1, alt: "Planner on a phone, showing a calculated plan: runtime 57 minutes 20 seconds, 21 minutes of decompression stops, and a maximum depth of 131 ft." },
+      { src: plannerPhone2, alt: "Planner on a phone, showing the depth profile with times for descent, bottom, ascent, and decompression stops." },
     ],
   },
   blender: {
@@ -35,8 +35,8 @@ export const images: Record<AppInfo["slug"], { card: ImageMetadata; detail: Shot
       caption: "Fill steps for an example trimix 18/45 blend, starting from an empty tank.",
     },
     phones: [
-      { src: blenderPhone1, alt: "Blender on a phone, showing the start tank and target blend fields." },
-      { src: blenderPhone2, alt: "Blender on a phone, showing the blend plan with three fill steps." },
+      { src: blenderPhone1, alt: "Blender on a phone, showing Standard Blend with an empty start tank and a target of trimix 18/45 at 3,000 psi." },
+      { src: blenderPhone2, alt: "Blender on a phone, showing the GERG-2008 stop pressures and temperature fields for helium, oxygen, and air." },
     ],
   },
   choptima: {
@@ -44,11 +44,11 @@ export const images: Record<AppInfo["slug"], { card: ImageMetadata; detail: Shot
     detail: {
       src: choptimaDetail,
       alt: "Choptima's 3D model of a chest-mount rebreather, seen from the front.",
-      caption: "The 3D rig explorer. It is an illustration and can't verify fit or installation.",
+      caption: "The 3D model illustrates the rig. It can't verify fit or installation.",
     },
     phones: [
-      { src: choptimaPhone1, alt: "Choptima on a phone, showing the first step of the Assembly list." },
-      { src: choptimaPhone2, alt: "Choptima on a phone, showing the 3D rig explorer." },
+      { src: choptimaPhone1, alt: "Choptima on a phone, showing the Gen 2 Assembly list at step 1 of 30, cleaning the breathing loop." },
+      { src: choptimaPhone2, alt: "Choptima on a phone, showing the front of the Gen 2 rebreather with controls to rotate, zoom, and separate the parts." },
     ],
   },
 };

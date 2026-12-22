@@ -7,7 +7,7 @@ import { releases } from "../data/releases";
 const steps = [
   ["Plan the dive", "Barefoot Planner"],
   ["Blend the gas", "Barefoot Blender"],
-  ["Build and check the rebreather", "Barefoot Choptima"],
+  ["Follow the rebreather checklist", "Barefoot Choptima"],
   ["Dive"],
 ];
 const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
@@ -28,11 +28,11 @@ const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "U
   <section class="section wrap fits">
     <div class="stack">
       <h2>Where each app fits</h2>
-      <p>Use them in this order or on their own. The apps don't share data.</p>
+      <p>Each app works on its own. The apps don't share data.</p>
     </div>
     <picture>
       <source media="(min-width: 44rem)" srcset="/dive-wide.svg" width="1120" height="340" />
-      <img src="/dive-narrow.svg" width="360" height="250" loading="lazy" alt="Drawing of a shore dive. Steps 1 to 3 are on the beach. Step 4 is the dive, down to the bottom and back up in stops." />
+      <img src="/dive-narrow.svg" width="360" height="250" loading="lazy" alt="A shore dive. Steps 1 to 3 are on the beach. Step 4 is a descent, then an ascent with stops." />
     </picture>
     <ol class="steps">
       {steps.map(([job, app], index) => (
@@ -45,7 +45,7 @@ const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "U
   </section>
   <section class="section releases">
     <div class="wrap">
-      <h2>Latest releases</h2>
+      <h2>Latest web releases</h2>
       <table>
         <thead><tr><th scope="col">App</th><th scope="col">Version</th><th scope="col">Date</th></tr></thead>
         <tbody>
