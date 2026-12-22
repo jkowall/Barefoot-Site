@@ -44,6 +44,7 @@ The website for the Barefoot family of dive apps, at barefootdive.app and www. I
 - Tokens are at the top of `src/styles/global.css`. Take every color from them.
 - Navy sections hold the apps and their buttons. Paper sections hold the reading. The rope from the badge closes each navy section.
 - A reading page opens with `src/components/PageHero.astro`: its heading beside one of the engraved scenes. None of the art shows a rebreather.
+- The main pages are in the header, or in its menu below 64rem. The footer holds only the minor pages. Each link appears in one place, not both.
 - Headings use Barlow Condensed, close to the badge's lower lettering. Text uses IBM Plex Sans.
 - The Barefoot Dive badge (`src/assets/badges/family.png`) stands for the family. Each app's own badge (`src/data/badges.ts`) is on its home page card, its page, `/shops/`, and the printed cards. The owner asked for large logos. The badge is unreadable below about 48 px, so the browser tab uses the plain shield in `public/favicon.svg`.
 - Screenshots are real captures with example data, listed in `src/data/images.ts` with their alt text. Recapture them when an app's screens change, and never edit what they show.

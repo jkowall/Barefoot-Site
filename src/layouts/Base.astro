@@ -12,17 +12,23 @@ interface Props {
   description: string;
   noindex?: boolean;
 }
-const pages = [
-  ["About", "/about/"],
-  ["Inspiration", "/inspiration/"],
-  ["Learn", "/learn/"],
+const appLinks = apps.map((app): [string, string] => [app.name.replace("Barefoot ", ""), `/${app.slug}/`]);
+/** The header shows the apps, then these. On a narrow screen they all sit in one menu. */
+const main: [string, string][] = [
   ["Install", "/install/"],
+  ["Learn", "/learn/"],
   ["What's new", "/news/"],
-  ["Dive shops", "/shops/"],
   ["Support", "/support/"],
+  ["About", "/about/"],
+];
+/** The footer holds only what the header doesn't. */
+const minor: [string, string][] = [
+  ["John Bentley", "/inspiration/"],
+  ["Dive shops", "/shops/"],
   ["Privacy", "/privacy/"],
   ["Credits", "/credits/"],
-] as const;
+];
+const current = (path: string) => (Astro.url.pathname === path ? "page" : undefined);
 const { title, description, noindex = false } = Astro.props;
 // www serves the same pages, so every page names the apex as canonical.
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -68,13 +74,19 @@ const shareImage = new URL(`/og/${Astro.url.pathname.replaceAll("/", "") || "hom
           <Picture src={badge} formats={["avif", "webp"]} width={112} densities={[2]} alt="" loading="eager" />
           Barefoot dive apps
         </a>
-        <nav aria-label="Apps">
-          {apps.map((app) => (
-            <a href={`/${app.slug}/`} aria-current={Astro.url.pathname === `/${app.slug}/` ? "page" : undefined}>
-              {app.name.replace("Barefoot ", "")}
-            </a>
-          ))}
+        <nav class="wide-nav" aria-label="Main">
+          <ul>{appLinks.map(([label, path]) => <li><a href={path} aria-current={current(path)}>{label}</a></li>)}</ul>
+          <ul>{main.map(([label, path]) => <li><a href={path} aria-current={current(path)}>{label}</a></li>)}</ul>
         </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main">
+            <p>Apps</p>
+            <ul>{appLinks.map(([label, path]) => <li><a href={path} aria-current={current(path)}>{label}</a></li>)}</ul>
+            <p>More</p>
+            <ul>{main.map(([label, path]) => <li><a href={path} aria-current={current(path)}>{label}</a></li>)}</ul>
+          </nav>
+        </details>
       </div>
     </header>
     <main id="main"><slot /></main>
@@ -83,10 +95,8 @@ const shareImage = new URL(`/og/${Astro.url.pathname.replaceAll("/", "") || "hom
       <div class="wrap">
         <Picture src={badge} formats={["avif", "webp"]} width={240} densities={[2]} alt="Barefoot Dive badge: a barefoot diver follows a guideline out of a cave." />
         <p>Built by Jonah Kowall. All three apps are open source.</p>
-        <nav aria-label="Site">
-          {pages.map(([label, path]) => (
-            <a href={path} aria-current={Astro.url.pathname === path ? "page" : undefined}>{label}</a>
-          ))}
+        <nav aria-label="More pages">
+          {minor.map(([label, path]) => <a href={path} aria-current={current(path)}>{label}</a>)}
         </nav>
       </div>
     </footer>

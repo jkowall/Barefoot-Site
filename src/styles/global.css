@@ -56,12 +56,28 @@ a:hover { text-decoration-thickness: 2px; }
 /* Header */
 .site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem; }
 .site-header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.site-header .brand { gap: 1rem; font: 600 clamp(1.625rem, 3vw, 2.125rem)/1 var(--display); color: var(--on-navy); }
 .site-header .brand img { width: clamp(5rem, 9vw, 7rem); height: auto; }
-.site-header nav { display: flex; gap: 0 1.5rem; }
-.site-header nav a { color: var(--on-navy-muted); border-block: 2px solid transparent; }
-.site-header nav a:hover { color: var(--on-navy); }
-.site-header nav a[aria-current] { color: var(--on-navy); border-bottom-color: var(--gold); }
+.site-header .brand { gap: 0.75rem; font: 600 1.5rem/1 var(--display); color: var(--on-navy); }
+.site-header ul { margin: 0; padding: 0; list-style: none; }
+.site-header nav a { color: var(--on-navy); border-block: 2px solid transparent; }
+.site-header nav a:hover { border-bottom-color: var(--on-navy-muted); }
+.site-header nav a[aria-current] { border-bottom-color: var(--gold); }
+.wide-nav { display: none; }
+/* The menu opens over the page, so the page does not jump. */
+.site-header { position: relative; z-index: 2; }
+.site-header .wrap { position: relative; }
+.menu summary { display: flex; align-items: center; min-height: 48px; padding-inline: 1.125rem; border: 1px solid var(--on-navy-muted); border-radius: 4px; font-weight: 600; cursor: pointer; list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { background: var(--teal); }
+.menu nav { position: absolute; inset: calc(100% - 0.25rem) 0 auto; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: auto auto; gap: 0.25rem 1.5rem; padding: 1.25rem; background: var(--navy-deep); border: 1px solid var(--teal); border-radius: 6px; }
+.menu nav p { color: var(--on-navy-muted); }
+.menu nav a { min-height: 48px; font-size: 1.1875rem; }
+@media (min-width: 64rem) {
+  .menu { display: none; }
+  .wide-nav { display: flex; }
+  .wide-nav ul { display: flex; gap: 0 1.375rem; }
+  .wide-nav ul + ul { margin-left: 1.375rem; padding-left: 1.375rem; border-left: 1px solid var(--on-navy-muted); }
+}
 
 /* Buttons and link rows */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 1.25rem; border-radius: 4px; background: var(--gold); color: var(--navy-deep); font-weight: 600; text-decoration: none; }
