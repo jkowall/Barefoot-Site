@@ -10,7 +10,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Added
 
-- An About page, with Jonah's diving, work, and open-source background, and what the apps cost.
+- An About page, with Jonah's diving and work, and what the apps cost.
 - Pages about John Bentley, whose instruction inspired the apps, and his videos by subject, with a section on the home page.
 - The site skeleton: a home page with the three apps, a page per app, and a not-found page.
 - The visual design, in the colors of the family badge, with real screenshots of each app, a drawing of where each app fits, and a latest web releases table.
