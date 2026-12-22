@@ -174,7 +174,10 @@ a:hover { text-decoration-thickness: 2px; }
 .page-hero .wrap { position: relative; padding-block: clamp(2rem, 5vw, 4rem); }
 .page-scene img { width: 100%; height: 11rem; object-fit: cover; object-position: 60% 100%; mask-image: linear-gradient(transparent, #000 30%); }
 .page-cutout img { display: block; width: auto; height: 13rem; margin: 0 auto 2rem; }
-.page-photo img { border-radius: 6px; }
+.page-photo { margin: 0 auto 1.5rem; }
+.page-photo img { margin: 0; border-radius: 6px; }
+.page-photo figcaption { margin-top: 0.5rem; color: var(--on-navy-muted); }
+.page-photo a { color: var(--gold); }
 .page-cutout source { display: none; }
 @media (max-width: 51.99rem) {
   .page-hero { display: flex; flex-direction: column-reverse; }
@@ -187,6 +190,8 @@ a:hover { text-decoration-thickness: 2px; }
   .page-scene img { height: 100%; mask-image: linear-gradient(to right, transparent 16%, #000 60%); }
   .page-cutout { position: absolute; inset: 0 max(1.25rem, 50% - var(--page) / 2) 0 auto; display: grid; align-items: center; }
   .page-cutout img { height: 21rem; margin: 0 clamp(0rem, 4vw, 4rem) 0 0; }
+  .page-photo { align-content: center; margin: 0; }
+  .page-photo img { height: 19rem; }
 }
 
 /* Reading pages: install, news, support, privacy, credits */
