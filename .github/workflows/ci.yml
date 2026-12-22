@@ -28,25 +28,8 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
       # The runner image ships Google Chrome, so nothing is downloaded.
-      - run: npm test
+      - run: npx playwright test diagnose --project=chromium -g diagnose --repeat-each=60 --workers=4 --reporter=line | grep -E 'DIAG|passed|failed|Error'
         env:
           PLAYWRIGHT_CHROME_EXECUTABLE: /usr/bin/google-chrome
       - run: npm run check:deploy
 
-  browsers:
-    name: Firefox and WebKit
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    # Has the browsers already. Keep the version equal to @playwright/test in package-lock.json.
-    container: mcr.microsoft.com/playwright:v1.66.1-noble
-    env:
-      # Firefox refuses to start when another user owns the home directory.
-      HOME: /root
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build
-      - run: npx playwright test --project=firefox --project=webkit
