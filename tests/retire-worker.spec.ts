@@ -4,17 +4,12 @@
  * one vite-plugin-pwa built, then the built site in dist/, with the headers from _headers.
  */
 import { createServer, type Server } from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
-import { extname, join } from "node:path";
+import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import { expect, test, type Page } from "@playwright/test";
-
-const dist = join(import.meta.dirname, "..", "dist");
-const types: Record<string, string> = {
-  ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
-  ".woff2": "font/woff2", ".avif": "image/avif", ".webp": "image/webp",
-};
+import { dist, headersFor, serveSite } from "./site";
 
 const oldPage = `<!doctype html><title>Barefoot Dive</title><h1>Old planner</h1><script src="/old.js"></script>`;
 // Like vite-plugin-pwa's autoUpdate, the old page reloads itself when a new worker takes over.
@@ -35,21 +30,6 @@ self.addEventListener("fetch", (e) => e.respondWith((async () => {
   return cached || fetch(e.request);
 })()));`;
 
-/** The headers _headers gives a path, minus the two that need HTTPS. */
-function headersFor(path: string): Record<string, string> {
-  const headers: Record<string, string> = {};
-  let applies = false;
-  for (const line of readFileSync(join(dist, "_headers"), "utf8").split("\n")) {
-    if (/^\S/.test(line)) applies = line.trim() === "/*" || line.trim() === path;
-    const match = /^\s+([^:]+):\s*(.*)$/.exec(line);
-    if (applies && match?.[1] && match[2]) headers[match[1]] = match[2];
-  }
-  delete headers["Strict-Transport-Security"];
-  const csp = headers["Content-Security-Policy"];
-  if (csp) headers["Content-Security-Policy"] = csp.replace("upgrade-insecure-requests;", "");
-  return headers;
-}
-
 let server: Server;
 let origin: string;
 let siteIsLive: boolean;
@@ -63,10 +43,7 @@ test.beforeEach(async () => {
       response.writeHead(200, { "Content-Type": type }).end(body);
       return;
     }
-    const file = join(dist, path.endsWith("/") ? `${path}index.html` : path);
-    const found = existsSync(file) && statSync(file).isFile();
-    const served = found ? file : join(dist, "404.html");
-    response.writeHead(found ? 200 : 404, { ...headersFor(path), "Content-Type": types[extname(served)] ?? "application/octet-stream" }).end(readFileSync(served));
+    serveSite(path, response);
   });
   await new Promise<void>((resolve) => server.listen(0, "localhost", resolve));
   origin = `http://localhost:${String((server.address() as AddressInfo).port)}`;

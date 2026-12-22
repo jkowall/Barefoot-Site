@@ -51,7 +51,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 
 - Every change: `npm run check`.
 - Headers, CSP, or Wrangler configuration: also `npm run check:deploy`.
-- `public/sw.js`, `public/_headers`, or any script: also `npm test`, after a build. Set `PLAYWRIGHT_CHROME_EXECUTABLE` to use an installed Chrome.
+- Pages, styles, `public/sw.js`, `public/_headers`, or any script: also `npm test`, after a build. Set `PLAYWRIGHT_CHROME_EXECUTABLE` to use an installed Chrome.
 - Layout: look at 375, 768, and 1280 px.
 
 ## Agents
