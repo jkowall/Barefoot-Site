@@ -90,8 +90,16 @@ async function useOldPlanner(page: Page): Promise<void> {
   expect(await page.evaluate(() => caches.keys())).toEqual(["workbox-precache-v2"]);
 }
 
+/**
+ * Waits for this site's home page. It reads the page directly, because a locator waits for the last
+ * navigation to finish, and Playwright can miss that when the worker's move interrupts a load.
+ */
+async function expectHomePage(page: Page): Promise<void> {
+  await expect.poll(() => page.evaluate(() => document.querySelector("h1")?.textContent).catch(() => undefined)).toMatch(/^Dive planning/);
+}
+
 async function expectRetired(page: Page): Promise<void> {
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Dive planning/);
+  await expectHomePage(page);
   await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
   expect(await page.evaluate(() => caches.keys())).toEqual([]);
   expect(await savedData(page)).toEqual(["saved", "saved", "saved"]);
@@ -133,12 +141,10 @@ test("a window still loading the old planner moves to the site", async ({ page, 
   await load;
   // The slow load checks for an update too. When two checks overlap, Chromium can leave the new
   // worker waiting, whatever the worker does. The next load of any window then finishes the move.
-  const heading = page.getByRole("heading", { level: 1 });
-  const moved = await expect(heading).toHaveText(/^Dive planning/).then(() => true, () => false);
+  const moved = await expectHomePage(page).then(() => true, () => false);
   if (!moved) {
     expect(browserName).toBe("chromium");
-    // The worker moves the window during this reload, so the reload itself may never report a load.
-    await page.reload({ waitUntil: "commit", timeout: 5000 }).catch(() => undefined);
+    await page.evaluate(() => { location.reload(); });
   }
   await expectRetired(page);
   await expectRetired(loading);
