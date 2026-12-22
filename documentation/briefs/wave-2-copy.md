@@ -7,6 +7,5 @@
 **Waiting on the owner**
 - About: diving background, certifications, why he builds these, a portrait, and dive photos. Leave the page out until these arrive.
 - Inspiration, Learn, and the home teaser: John Bentley's approval. Leave them out until then.
-- Whether Choptima keeps its Preview mark now that 0.1.0 is released.
 
 **Accept:** every feature claim traces to a released changelog entry or README line. No safety, validation, or accuracy claims.
