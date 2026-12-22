@@ -1,9 +1,25 @@
 ---
+import { Picture } from "astro:assets";
+import jonah from "../assets/about/jonah.jpg";
+import turtle from "../assets/about/turtle.jpg";
+import seaSlug from "../assets/about/sea-slug.jpg";
+import cuttlefish from "../assets/about/cuttlefish.jpg";
+import boxfish from "../assets/about/boxfish.jpg";
+import slipperLobster from "../assets/about/slipper-lobster.jpg";
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
+
+const portrait = { photo: jonah, alt: "Jonah underwater in a rebreather and a blue mask, holding a dive light." };
+const photos = [
+  { src: turtle, alt: "A sea turtle swims over a coral reef just below the surface." },
+  { src: seaSlug, alt: "A lavender sea slug with black stripes on an orange sponge." },
+  { src: cuttlefish, alt: "A dark cuttlefish with white spots, seen from the side." },
+  { src: boxfish, alt: "A yellow boxfish with black spots faces the camera." },
+  { src: slipperLobster, alt: "A small slipper lobster with pink-edged plates, seen from the front." },
+];
 ---
 <Base title="About Jonah Kowall | Barefoot dive apps" description="Jonah Kowall is a technical and rebreather diver in Florida, and a software product leader. He builds the Barefoot dive apps.">
-  <PageHero title="About Jonah Kowall" art="badge">I'm a technical diver in Florida and a software product leader. I build the Barefoot dive apps.</PageHero>
+  <PageHero title="About Jonah Kowall" art={portrait}>I'm a technical diver in Florida and a software product leader. I build the Barefoot dive apps.</PageHero>
   <div class="section wrap prose">
     <h2>Diving</h2>
     <p>I got serious about technical diving eight years ago, to explore the underwater world and its beauty. Many of my dives are in Florida, and I travel all over the world for the rest.</p>
@@ -17,6 +33,11 @@ import PageHero from "../components/PageHero.astro";
       <li>Visual inspection of cylinders</li>
     </ul>
     <p>I post photos on <a href="https://www.instagram.com/jkowall">Instagram</a> and videos on <a href="https://www.youtube.com/@jkowall">YouTube</a>.</p>
+
+    <h2>My photos</h2>
+    <ul class="photos">
+      {photos.map((photo) => <li><Picture {...photo} formats={["avif", "webp"]} widths={[300, 560, 798]} sizes="(min-width: 60rem) 14rem, (min-width: 40rem) 30vw, 45vw" loading="lazy" /></li>)}
+    </ul>
 
     <h2>Work</h2>
     <p>I've spent my career in software, building products and leading product, design, and engineering teams. I'm SVP of Product and Design at Spacelift. There's more on <a href="https://linkedin.com/in/jkowall">my LinkedIn profile</a>.</p>
