@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import { Picture } from "astro:assets";
+import footprints from "../assets/barefoot.jpg";
 import AppCard from "../components/AppCard.astro";
 import { apps } from "../data/apps";
 import { getReleases } from "../data/releases";
@@ -42,6 +44,7 @@ const latest = all.filter((release, index) => all.findIndex((other) => other.app
         {apps.map((app) => <AppCard app={app} />)}
       </ul>
     </div>
+    <Picture pictureAttributes={{ class: "barefoot" }} src={footprints} alt="" formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 1280, 2172]} sizes="(min-width: 33rem) 100vw, 33rem" loading="lazy" />
   </div>
   <div class="rope"></div>
   <section class="section wrap fits">
