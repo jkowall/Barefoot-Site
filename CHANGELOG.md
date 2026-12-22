@@ -13,4 +13,5 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 - Install, What's new (with an RSS feed), Support, Privacy, and Credits pages, linked from the footer.
 - The Barefoot Dive badge, in the header, the footer, and the home-screen icon, and engraved cave art behind the home page headline.
 - A service worker that removes the old planner from browsers that still hold it at barefootdive.app. Saved plans and Tank Bank records at that address are left alone.
+- Browser tests for every page: accessibility, layout at three widths, errors, outside requests, and the phone home page's size.
 - A build check for scripts, inline styles, broken internal links and anchors, and the required notices.
