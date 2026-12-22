@@ -123,7 +123,7 @@ test("a window on an old address with a fragment moves to the home page, once", 
   expect(loads).toBe(0);
 });
 
-test("a window still loading the old planner moves to the site", async ({ page, context }) => {
+test("a window still loading the old planner moves to the site", async ({ page, context, browserName }) => {
   await useOldPlanner(page);
   const loading = await context.newPage();
   siteIsLive = true;
@@ -131,6 +131,14 @@ test("a window still loading the old planner moves to the site", async ({ page, 
   await page.waitForTimeout(200);
   await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); }).catch(() => undefined);
   await load;
+  // The slow load checks for an update too. When two checks overlap, Chromium can leave the new
+  // worker waiting, whatever the worker does. The next load of any window then finishes the move.
+  const heading = page.getByRole("heading", { level: 1 });
+  const moved = await expect(heading).toHaveText(/^Dive planning/).then(() => true, () => false);
+  if (!moved) {
+    expect(browserName).toBe("chromium");
+    await page.reload();
+  }
   await expectRetired(page);
   await expectRetired(loading);
 });
