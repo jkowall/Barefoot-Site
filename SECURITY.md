@@ -12,7 +12,7 @@ Include what you found, how to reproduce it, the page address, and your browser 
 - A gap in the Content-Security-Policy or the other headers in `public/_headers`.
 - A vulnerable dependency that affects the built site or its deployment.
 
-For a problem in an app, use that app's repository: [Planner](https://github.com/jkowall/Barefoot-Dive), [Blender](https://github.com/jkowall/Barefoot-Blender), or [Choptima](https://github.com/jkowall/Barefoot-Choptima).
+For a problem in an app, use that app's repository: [Planner](https://github.com/jkowall/Barefoot-Planner), [Blender](https://github.com/jkowall/Barefoot-Blender), or [Choptima](https://github.com/jkowall/Barefoot-Choptima).
 
 ## Supported versions
 

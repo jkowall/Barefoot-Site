@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const RELEASES_PER_APP = 4;
-const apps = { planner: "Barefoot-Dive", blender: "Barefoot-Blender", choptima: "Barefoot-Choptima" };
+const apps = { planner: "Barefoot-Planner", blender: "Barefoot-Blender", choptima: "Barefoot-Choptima" };
 const out = join(import.meta.dirname, "..", "src", "content", "news");
 
 const files = new Map();

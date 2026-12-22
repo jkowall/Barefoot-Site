@@ -17,8 +17,9 @@ const appStore = apps.find((app) => app.store)?.store;
     <h2>iPhone and iPad</h2>
     <ol>
       <li>Open the app's address in Safari.</li>
-      <li>Tap <Glyph name="share" /> <strong>Share</strong>. In iOS 26 and later, tap <Glyph name="dots" /> beside the address first.</li>
-      <li>Tap <strong>Add to Home Screen</strong>. If you see <strong>Open as Web App</strong>, leave it on.</li>
+      <li>Tap <Glyph name="share" /> <strong>Share</strong>. If you don't see it, tap <Glyph name="dots" /> beside the address first.</li>
+      <li>Tap <strong>Add to Home Screen</strong>. If it isn't in the list, tap <strong>View More</strong> first.</li>
+      <li>If you see <strong>Open as Web App</strong>, make sure it's on.</li>
       <li>Tap <strong>Add</strong>.</li>
     </ol>
     <p>Install before you save anything. The installed app doesn't see what you saved in Safari.</p>
@@ -27,7 +28,7 @@ const appStore = apps.find((app) => app.store)?.store;
     <ol>
       <li>Open the app's address in Chrome.</li>
       <li>Tap <Glyph name="dots-vertical" /> <strong>More</strong>.</li>
-      <li>Choose the option to install or add to the home screen, then tap <strong>Install</strong>.</li>
+      <li>Tap <strong>Install and create shortcut</strong>, then <strong>Install</strong>. Older versions of Chrome say <strong>Add to Home screen</strong> instead.</li>
     </ol>
     <p>The installed app shares its data with Chrome. Clearing Chrome's site data clears the app's data too.</p>
 
@@ -36,6 +37,7 @@ const appStore = apps.find((app) => app.store)?.store;
     <ol>
       <li>Open the app's address.</li>
       <li>Select <Glyph name="install" /> <strong>Install</strong> in the address bar. If it isn't there, open <Glyph name="dots-vertical" /> <strong>More</strong>, then <strong>Cast, save, and share</strong>, then <strong>Install page as app</strong>.</li>
+      <li>Follow the prompts to finish.</li>
     </ol>
     <h3>Safari on a Mac</h3>
     <ol>
@@ -47,14 +49,15 @@ const appStore = apps.find((app) => app.store)?.store;
 
     <h2 id="before-a-trip">Before a trip</h2>
     <ol>
-      <li>While you're online, open each app from its icon. This also picks up any update.</li>
+      <li>While you're online, open each app from its icon and let it finish loading. Close it and open it again to get any update.</li>
       <li>Turn on airplane mode and turn Wi-Fi off.</li>
       <li>Close each app and open it again. Check that your plans, blends, or records are there.</li>
-      <li>In Barefoot Choptima, export your records from Settings and save the file somewhere else.</li>
+      <li>In Barefoot Choptima, open Settings and choose <strong>Export everything (JSON)</strong>. Save the file outside the browser. The CSV export can't be imported again.</li>
     </ol>
     <p>
-      Browsers can delete a site's stored data. Safari does it after seven days of use without a visit to the site.
-      It <a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/">counts an installed app separately</a>.
+      Safari deletes a website's saved data after seven days of use without a visit to that site.{" "}
+      <a href="https://webkit.org/tracking-prevention/">Home Screen web apps are exempt</a>.
+      Any browser can still <a href="https://webkit.org/blog/14403/updates-to-storage-policy/">delete saved data when the device runs short of space</a>.
     </p>
   </div>
 </Base>
