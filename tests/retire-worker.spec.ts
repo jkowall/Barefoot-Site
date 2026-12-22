@@ -137,7 +137,8 @@ test("a window still loading the old planner moves to the site", async ({ page, 
   const moved = await expect(heading).toHaveText(/^Dive planning/).then(() => true, () => false);
   if (!moved) {
     expect(browserName).toBe("chromium");
-    await page.reload();
+    // The worker moves the window during this reload, so the reload itself may never report a load.
+    await page.reload({ waitUntil: "commit", timeout: 5000 }).catch(() => undefined);
   }
   await expectRetired(page);
   await expectRetired(loading);
