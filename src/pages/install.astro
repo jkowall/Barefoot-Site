@@ -1,14 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import Glyph from "../components/Glyph.astro";
 import { apps } from "../data/apps";
 
 const appStore = apps.find((app) => app.store)?.store;
 ---
 <Base title="Install the apps | Barefoot dive apps" description="Add the Barefoot web apps to an iPhone, iPad, Android phone, or computer, and check that they open offline.">
+  <PageHero title="Install the apps" art="dock">Each web app can sit on your home screen and open without a connection. Install each one separately.</PageHero>
   <div class="section wrap prose">
-    <h1>Install the apps</h1>
-    <p class="lead">Each web app can sit on your home screen and open without a connection. Install each one separately.</p>
     <ul class="open-apps">
       {apps.map((app) => <li><a href={app.url}>Open {app.name}</a></li>)}
     </ul>

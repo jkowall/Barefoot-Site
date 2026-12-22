@@ -45,6 +45,18 @@ for (const path of pages) {
   });
 }
 
+test("the menu reaches every main page on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(origin);
+  const link = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" });
+  await expect(link).toBeHidden();
+  await page.getByText("Menu", { exact: true }).click();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((violation) => violation.id)).toEqual([]);
+  await link.click();
+  await expect(page.getByRole("heading", { level: 1, name: "About Jonah Kowall" })).toBeVisible();
+});
+
 test("an unknown address shows the not-found page", async ({ page }) => {
   const response = await page.goto(`${origin}/no-such-page/`);
   expect(response?.status()).toBe(404);

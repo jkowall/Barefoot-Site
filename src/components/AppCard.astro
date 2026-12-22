@@ -1,15 +1,19 @@
 ---
 import { Picture } from "astro:assets";
 import type { AppInfo } from "../data/apps";
+import { badges } from "../data/badges";
 import { images } from "../data/images";
 interface Props { app: AppInfo }
 const { app } = Astro.props;
 const { card, detail } = images[app.slug];
 ---
 <li class="card">
-  <Picture src={card} alt={detail.alt} formats={["avif", "webp"]} fallbackFormat="webp" widths={[380, 560, 760]} sizes="(min-width: 64rem) 23rem, (min-width: 42rem) 45vw, 92vw" loading="eager" />
+  <Picture class="shot" src={card} alt={detail.alt} formats={["avif", "webp"]} fallbackFormat="webp" widths={[380, 560, 760]} sizes="(min-width: 64rem) 23rem, (min-width: 42rem) 45vw, 92vw" loading="eager" />
   <div class="card-body">
-    <h2>{app.name}</h2>
+    <div class="card-title">
+      <Picture src={badges[app.slug]} alt="" formats={["avif", "webp"]} width={120} densities={[2]} loading="lazy" />
+      <h2>{app.name}</h2>
+    </div>
     <p>{app.summary}</p>
     {app.notice && <p class="notice">{app.notice}</p>}
     <div class="actions">

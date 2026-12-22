@@ -14,6 +14,7 @@ const required = {
   "choptima/index.html": [CHOPTIMA],
   "credits/index.html": [CHOPTIMA],
   "shops/index.html": [PLANNER, CHOPTIMA],
+  "learn/index.html": [CHOPTIMA],
 };
 
 const files = readdirSync(dist, { recursive: true }).map(String);

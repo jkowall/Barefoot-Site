@@ -1,20 +1,15 @@
 ---
 import { Picture } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import { apps } from "../data/apps";
+import { badges } from "../data/badges";
 import { images } from "../data/images";
 import family from "../assets/badges/family.png";
-import planner from "../assets/badges/planner.png";
-import blender from "../assets/badges/blender.png";
-import choptima from "../assets/badges/choptima.png";
-
-const badges: Record<(typeof apps)[number]["slug"], ImageMetadata> = { planner, blender, choptima };
 ---
 <Base title="Dive shops and instructors | Barefoot dive apps" description="Printable cards with QR codes, app descriptions, badges, and screenshots for dive shops and instructors.">
+  <PageHero title="Dive shops and instructors" art="footprints">Print cards for your counter or classroom. Download badges, screenshots, and text for your own pages.</PageHero>
   <div class="section wrap prose">
-    <h1>Dive shops and instructors</h1>
-    <p class="lead">Print cards for your counter or classroom. Download badges, screenshots, and text for your own pages.</p>
     <p>The web apps are free and need no account. Scanning a code opens the app in the browser.</p>
   </div>
   <ul class="wrap kit">

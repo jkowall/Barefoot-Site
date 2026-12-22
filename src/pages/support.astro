@@ -1,11 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 import { apps } from "../data/apps";
 ---
 <Base title="Support | Barefoot dive apps" description="Where to get help with Barefoot Planner, Barefoot Blender, and Barefoot Choptima.">
+  <PageHero title="Support" art="cave">Choose your app to find help or report a problem.</PageHero>
   <div class="section wrap prose">
-    <h1>Support</h1>
-    <p class="lead">Choose your app to find help or report a problem.</p>
     {apps.map((app) => {
       const support = app.links.find((link) => link.label === "Support");
       const guide = app.links.find((link) => link.label === "User guide");

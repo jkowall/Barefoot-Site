@@ -19,7 +19,7 @@ The website for the Barefoot family of dive apps, at barefootdive.app and www. I
 3. The Choptima card and page carry, verbatim: "not affiliated with or endorsed by Dive Rite; the manufacturer's current checklist is authoritative."
 4. The planner card and page carry, verbatim: "Formerly Barefoot Dive at barefootdive.app. Saved plans and Tank Bank entries from the old address were not carried over."
 5. Link to a store only where the listing is live. Today that is Blender on the App Store.
-6. Nothing may imply that John Bentley endorses an app beyond what he has agreed to. No page about him, and none of his photos or thumbnails, ships without his approval.
+6. Nothing may imply that John Bentley endorses an app beyond what he has agreed to. He agreed to be featured, as the owner confirmed on 2026-12-21. That covers `/inspiration/`, `/learn/`, and the home page section. His photos and video thumbnails still need his approval. State facts about him only from his own site and channel.
 7. Do not invent facts about Jonah. The bio uses only what the owner supplies.
 8. No equipment maker's logo or product photo, and no generated likeness of a real person.
 9. Do not use em dashes in copy or documentation.
@@ -43,8 +43,10 @@ The website for the Barefoot family of dive apps, at barefootdive.app and www. I
 
 - Tokens are at the top of `src/styles/global.css`. Take every color from them.
 - Navy sections hold the apps and their buttons. Paper sections hold the reading. The rope from the badge closes each navy section.
+- A reading page opens with `src/components/PageHero.astro`: its heading beside one of the engraved scenes. None of the art shows a rebreather.
+- The main pages are in the header, or in its menu below 64rem. The footer holds only the minor pages. Each link appears in one place, not both.
 - Headings use Barlow Condensed, close to the badge's lower lettering. Text uses IBM Plex Sans.
-- The Barefoot Dive badge (`src/assets/badges/family.png`) stands for the family. Each app's own badge appears only on `/shops/` and the printed cards. The badge is unreadable below about 48 px, so the browser tab uses the plain shield in `public/favicon.svg`.
+- The Barefoot Dive badge (`src/assets/badges/family.png`) stands for the family. Each app's own badge (`src/data/badges.ts`) is on its home page card, its page, `/shops/`, and the printed cards. The owner asked for large logos. The badge is unreadable below about 48 px, so the browser tab uses the plain shield in `public/favicon.svg`.
 - Screenshots are real captures with example data, listed in `src/data/images.ts` with their alt text. Recapture them when an app's screens change, and never edit what they show.
 
 ## Verification
