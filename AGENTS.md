@@ -26,7 +26,8 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 
 ## Technical rules
 
-- No client JavaScript, no third-party requests, and no embeds.
+- No client JavaScript, no third-party requests, and no embeds. The one exception is Cloudflare Web Analytics, which Cloudflare adds on the live domain, the CSP allows, and `/privacy/` describes.
+- `src/content/news/` is copied from the apps' changelogs by `npm run sync:news`. Run it after an app is released, and never edit the files by hand.
 - The CSP in `public/_headers` blocks inline styles. Never add a `<style>` element, a `style=` attribute (SVGs included), or Astro's image `layout` option. Use `widths` and `sizes`. Keep `build.inlineStylesheets: "never"`.
 - Fonts are bundled from npm, never loaded from another host.
 - Every page has a canonical link to the apex, because www serves the same pages. Do not redirect www: a browser refuses a redirect when it updates a service worker.

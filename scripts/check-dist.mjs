@@ -12,6 +12,7 @@ const required = {
   "index.html": [PLANNER, CHOPTIMA],
   "planner/index.html": [PLANNER],
   "choptima/index.html": [CHOPTIMA],
+  "credits/index.html": [CHOPTIMA],
 };
 
 const files = readdirSync(dist, { recursive: true }).map(String);
@@ -28,9 +29,10 @@ for (const name of files.filter((f) => /\.(html|svg)$/.test(f))) {
   ]) {
     if (pattern.test(text)) problems.push(`${name}: contains ${label}`);
   }
-  for (const [, url] of text.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+  for (const [, url, anchor] of text.matchAll(/(?:href|src)="(\/[^"#?]*)(?:#([^"]+))?/g)) {
     const target = join(dist, url.endsWith("/") ? `${url}index.html` : url);
     if (!existsSync(target)) problems.push(`${name}: broken link ${url}`);
+    else if (anchor && !readFileSync(target, "utf8").includes(`id="${anchor}"`)) problems.push(`${name}: no #${anchor} on ${url}`);
   }
 }
 for (const [name, notices] of Object.entries(required)) {

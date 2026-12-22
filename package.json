@@ -14,12 +14,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "typecheck": "astro check",
+    "sync:news": "node scripts/sync-news.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "check": "npm run typecheck && npm run build && npm run check:dist",
     "check:deploy": "wrangler deploy --dry-run",
     "test": "playwright test --project=chromium"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "astro": "^7.5.2"

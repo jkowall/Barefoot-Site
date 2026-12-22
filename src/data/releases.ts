@@ -1,7 +1,25 @@
-/** Latest web release of each app, from its CHANGELOG on `main`. Newest first.
-    Kept by hand until scripts/sync-news.mjs exists. */
-export const releases = [
-  { app: "Barefoot Choptima", version: "0.1.0", date: "2026-12-21", url: "https://github.com/jkowall/Barefoot-Choptima/blob/main/CHANGELOG.md" },
-  { app: "Barefoot Blender", version: "1.2.1", date: "2026-10-08", url: "https://github.com/jkowall/Barefoot-Blender/blob/main/CHANGELOG.md" },
-  { app: "Barefoot Planner", version: "0.8.0", date: "2026-09-28", url: "https://github.com/jkowall/Barefoot-Dive/blob/main/CHANGELOG.md" },
-];
+import { getCollection } from "astro:content";
+import { apps } from "./apps";
+
+const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+
+/** The releases copied by scripts/sync-news.mjs, newest first. */
+export async function getReleases() {
+  const entries = await getCollection("news");
+  return entries
+    .map((entry) => {
+      const { app: slug, version, date } = entry.data;
+      const app = apps.find((item) => item.slug === slug);
+      if (!app) throw new Error(`No app called ${slug}`);
+      return {
+        entry,
+        app,
+        version,
+        date,
+        day: day.format(date),
+        anchor: `${slug}-${version.replaceAll(".", "-")}`,
+        changelog: `${app.repo}/blob/main/CHANGELOG.md`,
+      };
+    })
+    .sort((a, b) => b.date.getTime() - a.date.getTime() || b.version.localeCompare(a.version, "en", { numeric: true }));
+}

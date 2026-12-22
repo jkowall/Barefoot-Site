@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Credits | Barefoot dive apps" description="Licenses, calculation methods, art, and trademarks for the Barefoot dive apps and this website.">
+  <div class="section wrap prose">
+    <h1>Credits</h1>
+    <p class="lead">Jonah Kowall builds the three apps and this website.</p>
+
+    <h2>Licenses</h2>
+    <p>The apps and this website are open source under the Apache License 2.0. The code is on GitHub:</p>
+    <ul>
+      <li><a href="https://github.com/jkowall/Barefoot-Dive">Barefoot Planner</a></li>
+      <li><a href="https://github.com/jkowall/Barefoot-Blender">Barefoot Blender</a></li>
+      <li><a href="https://github.com/jkowall/Barefoot-Choptima">Barefoot Choptima</a></li>
+      <li><a href="https://github.com/jkowall/Barefoot-Site">This website</a></li>
+    </ul>
+    <p>The website uses the Barlow Condensed and IBM Plex Sans typefaces, both under the SIL Open Font License 1.1, and is built with <a href="https://astro.build/">Astro</a>.</p>
+
+    <h2>Calculation methods</h2>
+    <ul>
+      <li>Barefoot Planner uses the ZH-L16C decompression model with gradient factors. Its <a href="https://github.com/jkowall/Barefoot-Dive/blob/main/documentation/reference-validation.md">reference notes</a> say what has been compared and what has not.</li>
+      <li>Barefoot Blender uses the GERG-2008 equation of state for real-gas pressures. Its <a href="https://github.com/jkowall/Barefoot-Blender/blob/main/docs/calculation-model.md">calculation model</a> lists the formulas.</li>
+      <li>Barefoot Choptima's lists are in its own wording, keyed to the manufacturer's step numbers.</li>
+    </ul>
+
+    <h2>Art</h2>
+    <p>The badge and the cave scene were made with an AI image tool, in the style of the first Barefoot badge. The screenshots are real captures with example data. Choptima's 3D rig is an illustration.</p>
+
+    <h2>Trademarks</h2>
+    <p>Product and company names belong to their owners. Barefoot Choptima is not affiliated with or endorsed by Dive Rite; the manufacturer's current checklist is authoritative.</p>
+  </div>
+</Base>

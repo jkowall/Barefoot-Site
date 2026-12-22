@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Glyph from "../components/Glyph.astro";
+import { apps } from "../data/apps";
+
+const appStore = apps.find((app) => app.store)?.store;
+---
+<Base title="Install the apps | Barefoot dive apps" description="Add the Barefoot web apps to an iPhone, iPad, Android phone, or computer, and check that they open offline.">
+  <div class="section wrap prose">
+    <h1>Install the apps</h1>
+    <p class="lead">Each web app can sit on your home screen and open without a connection. Install each one separately.</p>
+    <ul class="open-apps">
+      {apps.map((app) => <li><a href={app.url}>Open {app.name}</a></li>)}
+    </ul>
+    <p>Barefoot Blender is also on the <a href={appStore?.url}>App Store</a>, with an annual subscription.</p>
+
+    <h2>iPhone and iPad</h2>
+    <ol>
+      <li>Open the app's address in Safari.</li>
+      <li>Tap <Glyph name="share" /> <strong>Share</strong>. In iOS 26 and later, tap <Glyph name="dots" /> beside the address first.</li>
+      <li>Tap <strong>Add to Home Screen</strong>. If you see <strong>Open as Web App</strong>, leave it on.</li>
+      <li>Tap <strong>Add</strong>.</li>
+    </ol>
+    <p>Install before you save anything. The installed app doesn't see what you saved in Safari.</p>
+
+    <h2>Android</h2>
+    <ol>
+      <li>Open the app's address in Chrome.</li>
+      <li>Tap <Glyph name="dots-vertical" /> <strong>More</strong>.</li>
+      <li>Choose the option to install or add to the home screen, then tap <strong>Install</strong>.</li>
+    </ol>
+    <p>The installed app shares its data with Chrome. Clearing Chrome's site data clears the app's data too.</p>
+
+    <h2>Computer</h2>
+    <h3>Chrome</h3>
+    <ol>
+      <li>Open the app's address.</li>
+      <li>Select <Glyph name="install" /> <strong>Install</strong> in the address bar. If it isn't there, open <Glyph name="dots-vertical" /> <strong>More</strong>, then <strong>Cast, save, and share</strong>, then <strong>Install page as app</strong>.</li>
+    </ol>
+    <h3>Safari on a Mac</h3>
+    <ol>
+      <li>Open the app's address. You need macOS Sonoma 14 or later.</li>
+      <li>Choose <strong>File</strong>, then <strong>Add to Dock</strong>.</li>
+      <li>Select <strong>Add</strong>.</li>
+    </ol>
+    <p>As on an iPhone, the installed app doesn't see what you saved in Safari.</p>
+
+    <h2 id="before-a-trip">Before a trip</h2>
+    <ol>
+      <li>While you're online, open each app from its icon. This also picks up any update.</li>
+      <li>Turn on airplane mode and turn Wi-Fi off.</li>
+      <li>Close each app and open it again. Check that your plans, blends, or records are there.</li>
+      <li>In Barefoot Choptima, export your records from Settings and save the file somewhere else.</li>
+    </ol>
+    <p>
+      Browsers can delete a site's stored data. Safari does it after seven days of use without a visit to the site.
+      It <a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/">counts an installed app separately</a>.
+    </p>
+  </div>
+</Base>

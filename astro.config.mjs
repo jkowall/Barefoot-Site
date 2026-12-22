@@ -8,5 +8,7 @@ export default defineConfig({
     // The CSP blocks inline styles, so every stylesheet must be a file.
     inlineStylesheets: "never",
   },
+  // Highlighted code would carry inline styles.
+  markdown: { syntaxHighlight: false },
   devToolbar: { enabled: false },
 });
