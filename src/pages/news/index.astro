@@ -1,0 +1,30 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { apps } from "../../data/apps";
+import { getReleases } from "../../data/releases";
+
+const releases = await Promise.all((await getReleases()).map(async (release) => ({ ...release, ...(await render(release.entry)) })));
+---
+<Base title="What's new | Barefoot dive apps" description="Recent releases of Barefoot Planner, Barefoot Blender, and Barefoot Choptima.">
+  <div class="section wrap prose">
+    <h1>What's new</h1>
+    <p class="lead">Recent releases of all three apps, from their changelogs. Barefoot Planner was called Barefoot Dive in these releases.</p>
+    <p><a href="/news/feed.xml">RSS feed</a></p>
+    <div class="releases-list">
+      {releases.map(({ app, version, date, day, anchor, Content }) => (
+        <details id={anchor}>
+          <summary>
+            <h2>{app.name} {version}</h2>
+            <time datetime={date.toISOString().slice(0, 10)}>{day}</time>
+          </summary>
+          <div class="changes"><Content /></div>
+        </details>
+      ))}
+    </div>
+    <h2>Older releases</h2>
+    <ul>
+      {apps.map((app) => <li><a href={`${app.repo}/blob/main/CHANGELOG.md`}>{app.name} changelog</a></li>)}
+    </ul>
+  </div>
+</Base>

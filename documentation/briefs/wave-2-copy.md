@@ -1,6 +1,6 @@
 # Brief: page copy (copywriter)
 
-**Own:** `src/data/apps.ts` wording and the text of the pages in version 1: home, three app pages, about, install, shops, privacy, support, and credits.
+**Own:** `src/data/apps.ts` wording and the text of the pages still to come in version 1: about and shops.
 
 **Facts:** each app's README and CHANGELOG on its `main` branch. The two notices in `AGENTS.md` are fixed.
 

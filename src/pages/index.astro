@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import AppCard from "../components/AppCard.astro";
 import { apps } from "../data/apps";
-import { releases } from "../data/releases";
+import { getReleases } from "../data/releases";
 import { getImage } from "astro:assets";
 import heroWide from "../assets/hero-wide.jpg";
 import heroPhone from "../assets/hero-phone.jpg";
@@ -22,7 +22,8 @@ const steps = [
   ["Follow the rebreather checklist", "Barefoot Choptima"],
   ["Dive"],
 ];
-const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+const all = await getReleases();
+const latest = all.filter((release, index) => all.findIndex((other) => other.app === release.app) === index);
 ---
 <Base title="Barefoot dive apps" description="Dive planning, gas blending, and a rebreather checklist. Three web apps that work offline after the first load.">
   <div class="navy launchpad">
@@ -67,15 +68,16 @@ const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "U
       <table>
         <thead><tr><th scope="col">App</th><th scope="col">Version</th><th scope="col">Date</th></tr></thead>
         <tbody>
-          {releases.map((release) => (
+          {latest.map((release) => (
             <tr>
-              <th scope="row">{release.app}</th>
-              <td><a href={release.url} aria-label={`${release.version}, changelog for ${release.app}`}>{release.version}</a></td>
-              <td><time datetime={release.date}>{day.format(new Date(release.date))}</time></td>
+              <th scope="row">{release.app.name}</th>
+              <td><a href={`/news/#${release.anchor}`} aria-label={`${release.version}, what changed in ${release.app.name}`}>{release.version}</a></td>
+              <td><time datetime={release.date.toISOString().slice(0, 10)}>{release.day}</time></td>
             </tr>
           ))}
         </tbody>
       </table>
+      <p class="more"><a href="/news/">All recent releases</a></p>
     </div>
   </section>
 </Base>

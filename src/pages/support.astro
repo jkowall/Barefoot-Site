@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import { apps } from "../data/apps";
+---
+<Base title="Support | Barefoot dive apps" description="Where to get help with Barefoot Planner, Barefoot Blender, and Barefoot Choptima.">
+  <div class="section wrap prose">
+    <h1>Support</h1>
+    <p class="lead">Each app has its own place for questions and problem reports.</p>
+    {apps.map((app) => {
+      const support = app.links.find((link) => link.label === "Support");
+      const guide = app.links.find((link) => link.label === "User guide");
+      return (
+        <section>
+          <h2>{app.name}</h2>
+          <ul>
+            {support && <li><a href={support.url} aria-label={`Support page: ${app.name}`}>Support page</a></li>}
+            {guide && <li><a href={guide.url} aria-label={`User guide: ${app.name}`}>User guide</a></li>}
+            <li><a href={`${app.repo}/issues`} aria-label={`Report a problem on GitHub: ${app.name}`}>Report a problem on GitHub</a></li>
+          </ul>
+        </section>
+      );
+    })}
+    <p>GitHub issues are public, so leave out personal information. Include the app's version, your device and browser, and the steps that led to the problem.</p>
+    <h2>Installing and offline use</h2>
+    <p><a href="/install/">Install the apps</a> has steps for phones and computers, and a check to run before a trip.</p>
+    <h2>This website</h2>
+    <p><a href="https://github.com/jkowall/Barefoot-Site/issues">Report a problem with the website on GitHub</a>.</p>
+  </div>
+</Base>

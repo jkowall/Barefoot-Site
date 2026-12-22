@@ -1,0 +1,12 @@
+---
+/** A browser's own menu symbol, drawn next to the word it stands for. */
+interface Props { name: "dots" | "dots-vertical" | "share" | "install" }
+const paths = {
+  dots: "M5 12h.01M12 12h.01M19 12h.01",
+  "dots-vertical": "M12 5v.01M12 12v.01M12 19v.01",
+  share: "M12 15V3m-4 4 4-4 4 4M8 11H5v10h14V11h-3",
+  install: "M12 4v9m-4-4 4 4 4-4M4 5h3M17 5h3v12H4V5M9 21h6",
+};
+const { name } = Astro.props;
+---
+<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} stroke-width={name.startsWith("dots") ? 4 : 2} /></svg>

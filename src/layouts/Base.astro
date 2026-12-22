@@ -12,6 +12,13 @@ interface Props {
   description: string;
   noindex?: boolean;
 }
+const pages = [
+  ["Install", "/install/"],
+  ["What's new", "/news/"],
+  ["Support", "/support/"],
+  ["Privacy", "/privacy/"],
+  ["Credits", "/credits/"],
+] as const;
 const { title, description, noindex = false } = Astro.props;
 // www serves the same pages, so every page names the apex as canonical.
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -25,6 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e2d42" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title="Barefoot dive apps releases" href="/news/feed.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
@@ -57,6 +65,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <div class="wrap">
         <Picture src={badge} formats={["avif", "webp"]} width={160} densities={[2]} alt="Barefoot Dive badge: a barefoot diver follows a guideline out of a cave." />
         <p>Built by Jonah Kowall. All three apps are open source.</p>
+        <nav aria-label="Site">
+          {pages.map(([label, path]) => (
+            <a href={path} aria-current={Astro.url.pathname === path ? "page" : undefined}>{label}</a>
+          ))}
+        </nav>
       </div>
     </footer>
   </body>
