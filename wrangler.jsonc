@@ -2,9 +2,13 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "barefoot-site",
   "compatibility_date": "2026-12-01",
-  // The site is reviewed on workers.dev. The barefootdive.app and www routes are added only in the
-  // cutover pull request: a domain belongs to one Worker at a time, and barefoot-dive holds them now.
-  "workers_dev": true,
+  // A domain belongs to one Worker at a time, and an automated deploy takes it from another Worker
+  // without asking. www is served, not redirected, so that /sw.js can update there.
+  "routes": [
+    { "pattern": "barefootdive.app", "custom_domain": true },
+    { "pattern": "www.barefootdive.app", "custom_domain": true }
+  ],
+  "workers_dev": false,
   "preview_urls": true,
   "assets": {
     "directory": "./dist",

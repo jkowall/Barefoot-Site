@@ -16,4 +16,4 @@ For a problem in an app, use that app's repository: [Planner](https://github.com
 
 ## Supported versions
 
-Fixes go to `main`. The site is not live yet.
+Fixes go to `main`.

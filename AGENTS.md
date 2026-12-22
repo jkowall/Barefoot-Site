@@ -4,11 +4,11 @@ Rules for AI assistants working on this repository. Read this file from disk fir
 
 ## What this is
 
-The website for the Barefoot family of dive apps, planned for barefootdive.app. It is a static Astro site on Cloudflare Workers Static Assets, Worker `barefoot-site`. It is not live: `barefoot-dive` still serves barefootdive.app and www.
+The website for the Barefoot family of dive apps, at barefootdive.app and www. It is a static Astro site on Cloudflare Workers Static Assets, Worker `barefoot-site`.
 
 | App | Address | Repository |
 | --- | --- | --- |
-| Barefoot Planner (was Barefoot Dive) | planner.barefootdive.app, not live yet | Barefoot-Planner |
+| Barefoot Planner (was Barefoot Dive) | planner.barefootdive.app | Barefoot-Planner |
 | Barefoot Blender | trimix-blender.com | Barefoot-Blender |
 | Barefoot Choptima | choptima.barefootdive.app | Barefoot-Choptima |
 
@@ -35,7 +35,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 - Every page has a canonical link to the apex, because www serves the same pages. Do not redirect www: a browser refuses a redirect when it updates a service worker.
 - `public/sw.js` retires the old planner's service worker. Never remove or redirect it, or let it be cached, for at least 12 months after cutover. The site registers no service worker of its own.
 - Never read or delete the old planner's saved data.
-- `wrangler.jsonc` gets the barefootdive.app routes only in the cutover pull request.
+- `wrangler.jsonc` holds the barefootdive.app and www routes. A deploy with a route takes that domain from any other Worker.
 - Images ship as AVIF and WebP with fixed dimensions and alt text. The phone home page stays under 500 KB.
 - Motion is CSS only and stops under `prefers-reduced-motion`.
 

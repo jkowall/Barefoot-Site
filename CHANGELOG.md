@@ -4,6 +4,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Changed
+
+- The site is served at barefootdive.app and www.barefootdive.app, in place of the old planner.
+
 ### Added
 
 - The site skeleton: a home page with the three apps, a page per app, and a not-found page.
