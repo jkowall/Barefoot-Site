@@ -153,8 +153,27 @@ a:hover { text-decoration-thickness: 2px; }
 .videos .when { color: var(--ink-muted); }
 @media (min-width: 52rem) { .prose .videos { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); max-width: none; border-bottom: 0; } }
 
+/* The top of a reading page: the heading beside engraved art */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero .wrap { position: relative; padding-block: clamp(2rem, 5vw, 4rem); }
+.page-scene img { width: 100%; height: 11rem; object-fit: cover; object-position: 60% 100%; mask-image: linear-gradient(transparent, #000 30%); }
+.page-cutout img { display: block; width: auto; height: 13rem; margin: 0 auto 2rem; }
+@media (max-width: 51.99rem) {
+  .page-hero { display: flex; flex-direction: column-reverse; }
+  .page-hero .wrap { padding-bottom: 1.5rem; }
+}
+@media (min-width: 52rem) {
+  .page-hero .wrap { display: grid; align-items: center; min-height: 25rem; }
+  .page-hero .hero-text { max-width: 34rem; }
+  .page-scene { position: absolute; inset: 0 0 0 30%; }
+  .page-scene img { height: 100%; mask-image: linear-gradient(to right, transparent 16%, #000 60%); }
+  .page-cutout { position: absolute; inset: 0 max(1.25rem, 50% - var(--page) / 2) 0 auto; display: grid; align-items: center; }
+  .page-cutout img { height: 21rem; margin: 0 clamp(0rem, 4vw, 4rem) 0 0; }
+}
+
 /* Reading pages: install, news, support, privacy, credits */
 .prose > :is(h2, section) { margin-top: 2.5rem; }
+.prose > :is(h2, section):first-child { margin-top: 0; }
 .prose h3 { margin-top: 1.5rem; }
 .prose :is(p, ul, ol) { margin-top: 0.875rem; }
 .prose :is(ul, ol) { max-width: var(--measure); padding-left: 1.5rem; }
@@ -183,7 +202,6 @@ a:hover { text-decoration-thickness: 2px; }
 .releases .more { margin-top: 1rem; }
 .releases .more a { display: inline-flex; align-items: center; min-height: 44px; }
 
-.not-found { min-height: 50vh; align-content: center; }
 
 /* An old Barefoot Dive home-screen icon opens this site in its own window. A browser tab never does. */
 .moved { display: none; }
