@@ -10,13 +10,16 @@ import footprints from "../assets/footprints.jpg";
 /** Scenes fill the right side and fade into the navy. Cutouts and photos stand on it. */
 const scenes = { cave, dock, footprints };
 const cutouts = { badge: family, footprint };
-interface Props { title: string; art: keyof typeof scenes | keyof typeof cutouts | { photo: ImageMetadata; alt: string } }
+interface Props { title: string; art: keyof typeof scenes | keyof typeof cutouts | { photo: ImageMetadata; alt: string; by: string; link: string } }
 const { title, art } = Astro.props;
 const formats: ("avif" | "webp")[] = ["avif", "webp"];
 ---
 <div class="navy page-hero">
   {typeof art === "object"
-    ? <Picture pictureAttributes={{ class: "page-cutout page-photo" }} src={art.photo} alt={art.alt} formats={formats} widths={[416, 720, 798]} sizes="(min-width: 52rem) 22.5rem, 13rem" loading="eager" />
+    ? <figure class="page-cutout page-photo">
+        <Picture src={art.photo} alt={art.alt} formats={formats} widths={[416, 720, 798]} sizes="(min-width: 52rem) 19rem, 13rem" loading="eager" />
+        <figcaption>Photo by <a href={art.link}>{art.by}</a></figcaption>
+      </figure>
     : art in scenes
     ? <Picture pictureAttributes={{ class: `page-scene ${art}` }} src={scenes[art as keyof typeof scenes]} alt="" formats={formats} fallbackFormat="webp" widths={[640, 1000, 1600]} sizes="(min-width: 52rem) 70vw, (min-width: 36rem) 100vw, 36rem" loading="eager" />
     : <Picture pictureAttributes={{ class: "page-cutout" }} src={cutouts[art as keyof typeof cutouts]} alt="" formats={formats} height={360} densities={[2]} loading="eager" />}
