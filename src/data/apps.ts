@@ -22,10 +22,10 @@ export const apps: AppInfo[] = [
     name: "Barefoot Planner",
     summary: "Plans open-circuit and CCR dives, including gas use and reserves.",
     url: "https://planner.barefootdive.app/",
-    repo: "https://github.com/jkowall/Barefoot-Dive",
+    repo: "https://github.com/jkowall/Barefoot-Planner",
     links: [
-      { label: "Changelog", url: "https://github.com/jkowall/Barefoot-Dive/blob/main/CHANGELOG.md" },
-      { label: "Report a problem", url: "https://github.com/jkowall/Barefoot-Dive/issues" },
+      { label: "Changelog", url: "https://github.com/jkowall/Barefoot-Planner/blob/main/CHANGELOG.md" },
+      { label: "Report a problem", url: "https://github.com/jkowall/Barefoot-Planner/issues" },
     ],
     platforms: "Web. The iOS and Android apps aren't in app stores yet.",
     features: [

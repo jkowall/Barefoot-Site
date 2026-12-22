@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Problem in Barefoot Planner
-    url: https://github.com/jkowall/Barefoot-Dive/issues
+    url: https://github.com/jkowall/Barefoot-Planner/issues
     about: This repository is only the website. Report a problem in the planner here.
   - name: Problem in Barefoot Blender
     url: https://github.com/jkowall/Barefoot-Blender/issues/new/choose

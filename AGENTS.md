@@ -8,7 +8,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 
 | App | Address | Repository |
 | --- | --- | --- |
-| Barefoot Planner (was Barefoot Dive) | planner.barefootdive.app, not live yet | Barefoot-Dive |
+| Barefoot Planner (was Barefoot Dive) | planner.barefootdive.app, not live yet | Barefoot-Planner |
 | Barefoot Blender | trimix-blender.com | Barefoot-Blender |
 | Barefoot Choptima | choptima.barefootdive.app | Barefoot-Choptima |
 
