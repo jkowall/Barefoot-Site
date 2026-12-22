@@ -6,7 +6,6 @@ export interface AppInfo {
   summary: string;
   url: string;
   repo: string;
-  mark?: string;
   platforms: string;
   features: string[];
   data: string;
@@ -74,7 +73,6 @@ export const apps: AppInfo[] = [
       { label: "Support", url: "https://choptima.barefootdive.app/support/" },
       { label: "Privacy", url: "https://choptima.barefootdive.app/privacy/" },
     ],
-    mark: "Preview",
     platforms: "Web. The iOS and Android apps aren't in app stores yet.",
     features: [
       "Assembly, Survival, Preflight, and Post Dive lists for Gen 1 and Gen 2 units",

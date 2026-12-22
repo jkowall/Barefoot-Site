@@ -9,7 +9,7 @@ const { card, detail } = images[app.slug];
 <li class="card">
   <Picture src={card} alt={detail.alt} formats={["avif", "webp"]} fallbackFormat="webp" widths={[380, 560, 760]} sizes="(min-width: 64rem) 23rem, (min-width: 42rem) 45vw, 92vw" loading="eager" />
   <div class="card-body">
-    <h2>{app.name} {app.mark && <span class="mark">{app.mark}</span>}</h2>
+    <h2>{app.name}</h2>
     <p>{app.summary}</p>
     {app.notice && <p class="notice">{app.notice}</p>}
     <div class="actions">

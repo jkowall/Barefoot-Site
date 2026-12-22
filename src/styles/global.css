@@ -90,7 +90,6 @@ a:hover { text-decoration-thickness: 2px; }
 .card-body { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; padding: 1.25rem 1.25rem 1rem; }
 .card .actions { margin-top: auto; padding-top: 0.5rem; }
 .card a:not(.button) { color: var(--link); }
-.mark { display: inline-block; border: 1px solid currentColor; border-radius: 3px; padding: 0.2em 0.5em; font: 500 0.875rem/1.2 var(--body); vertical-align: middle; }
 .notice { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
 .navy .hero-text .notice { color: var(--on-navy-muted); border-left: 3px solid var(--gold); padding-left: 1rem; }
 
@@ -146,6 +145,13 @@ a:hover { text-decoration-thickness: 2px; }
 .prose li:has(> a:only-child) { margin-top: 0; }
 .prose .open-apps { padding: 0; list-style: none; }
 .glyph { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.25em; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.prose blockquote { max-width: var(--measure); margin: 1rem 0 0; padding-left: 1.25rem; border-left: 3px solid var(--gold); }
+.kit { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); padding: 0; list-style: none; }
+.kit > li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.5rem; background: var(--paper-2); border-radius: 6px; }
+.kit h2 { font-size: 2rem; }
+.kit .button { margin-top: auto; }
+.kit ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; list-style: none; }
+.kit ul a { display: inline-flex; align-items: center; min-height: 44px; }
 .releases-list { max-width: 46rem; margin-top: 1.5rem; border-bottom: 1px solid var(--line); }
 .releases-list details { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 .releases-list summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.5rem; padding-block: 0.875rem; cursor: pointer; }
