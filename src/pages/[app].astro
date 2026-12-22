@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import { apps, type AppInfo } from "../data/apps";
+import { badges } from "../data/badges";
 import { images } from "../data/images";
 
 export function getStaticPaths() {
@@ -15,6 +16,7 @@ const { detail, phones } = images[app.slug];
   <div class="navy">
     <div class="wrap app-hero">
       <div class="stack hero-text">
+        <Picture class="app-badge" src={badges[app.slug]} alt="" formats={["avif", "webp"]} width={220} densities={[2]} loading="eager" />
         <h1>{app.name}</h1>
         <p class="lead">{app.summary}</p>
         <div class="actions">

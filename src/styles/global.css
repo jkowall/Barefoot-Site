@@ -56,7 +56,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* Header */
 .site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: 0.75rem; }
 .site-header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.site-header .brand { gap: 0.75rem; font: 600 1.5rem/1 var(--display); color: var(--on-navy); }
+.site-header .brand { gap: 1rem; font: 600 clamp(1.625rem, 3vw, 2.125rem)/1 var(--display); color: var(--on-navy); }
+.site-header .brand img { width: clamp(5rem, 9vw, 7rem); height: auto; }
 .site-header nav { display: flex; gap: 0 1.5rem; }
 .site-header nav a { color: var(--on-navy-muted); border-block: 2px solid transparent; }
 .site-header nav a:hover { color: var(--on-navy); }
@@ -85,8 +86,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .cards { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr)); padding: 0; list-style: none; }
 .card { --focus: var(--link); display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border-radius: 6px; overflow: hidden; }
-.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.card h2 { font-size: 2rem; }
+.card .shot { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card-title { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; }
+.card-title img { width: 100%; height: auto; }
+.card h2 { font-size: 2.125rem; }
 .card-body { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; padding: 1.25rem 1.25rem 1rem; }
 .card .actions { margin-top: auto; padding-top: 0.5rem; }
 .card a:not(.button) { color: var(--link); }
@@ -117,6 +120,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* App page */
 .app-hero { display: grid; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem); align-items: center; }
 .app-hero .stack { gap: 1.25rem; }
+.app-badge { width: clamp(9rem, 17vw, 13.75rem); height: auto; }
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 30rem; }
 .phones img { width: 100%; border: 5px solid var(--navy-deep); border-radius: 22px; outline: 1px solid var(--control-line); }
 .phones picture:last-child { margin-top: 2.5rem; }

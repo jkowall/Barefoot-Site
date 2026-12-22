@@ -1,15 +1,10 @@
 ---
 import { Picture } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import Base from "../layouts/Base.astro";
 import { apps } from "../data/apps";
+import { badges } from "../data/badges";
 import { images } from "../data/images";
 import family from "../assets/badges/family.png";
-import planner from "../assets/badges/planner.png";
-import blender from "../assets/badges/blender.png";
-import choptima from "../assets/badges/choptima.png";
-
-const badges: Record<(typeof apps)[number]["slug"], ImageMetadata> = { planner, blender, choptima };
 ---
 <Base title="Dive shops and instructors | Barefoot dive apps" description="Printable cards with QR codes, app descriptions, badges, and screenshots for dive shops and instructors.">
   <div class="section wrap prose">

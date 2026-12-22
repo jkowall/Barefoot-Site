@@ -65,7 +65,7 @@ const shareImage = new URL(`/og/${Astro.url.pathname.replaceAll("/", "") || "hom
     <header class="site-header navy">
       <div class="wrap">
         <a class="brand" href="/">
-          <Picture src={badge} formats={["avif", "webp"]} width={56} densities={[2, 3]} alt="" loading="eager" />
+          <Picture src={badge} formats={["avif", "webp"]} width={112} densities={[2]} alt="" loading="eager" />
           Barefoot dive apps
         </a>
         <nav aria-label="Apps">
@@ -81,7 +81,7 @@ const shareImage = new URL(`/og/${Astro.url.pathname.replaceAll("/", "") || "hom
     <div class="rope"></div>
     <footer class="site-footer navy">
       <div class="wrap">
-        <Picture src={badge} formats={["avif", "webp"]} width={160} densities={[2]} alt="Barefoot Dive badge: a barefoot diver follows a guideline out of a cave." />
+        <Picture src={badge} formats={["avif", "webp"]} width={240} densities={[2]} alt="Barefoot Dive badge: a barefoot diver follows a guideline out of a cave." />
         <p>Built by Jonah Kowall. All three apps are open source.</p>
         <nav aria-label="Site">
           {pages.map(([label, path]) => (
