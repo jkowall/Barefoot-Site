@@ -103,6 +103,9 @@ a:hover { text-decoration-thickness: 2px; }
 .steps span + span { color: var(--ink-muted); }
 @media (min-width: 44rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
 
+/* Home: inspiration */
+.inspired { padding-bottom: var(--section); }
+
 /* Home: releases */
 .releases { background: var(--paper-2); }
 .releases table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; }
@@ -134,6 +137,13 @@ a:hover { text-decoration-thickness: 2px; }
   .phones { justify-self: end; }
   .app-body { grid-template-columns: 1.4fr 1fr; }
 }
+
+/* Learn: videos */
+.prose .videos { padding: 0; margin-top: 1rem; list-style: none; border-bottom: 1px solid var(--line); }
+.videos li { display: grid; padding-block: 0.6rem 0.8rem; border-top: 1px solid var(--line); }
+.videos a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.videos .when { color: var(--ink-muted); }
+@media (min-width: 52rem) { .prose .videos { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); max-width: none; border-bottom: 0; } }
 
 /* Reading pages: install, news, support, privacy, credits */
 .prose > :is(h2, section) { margin-top: 2.5rem; }

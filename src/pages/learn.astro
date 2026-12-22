@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { apps } from "../data/apps";
+import { videos } from "../data/videos";
+
+const topics = { planner: "Dive and gas planning", blender: "Gas blending and analysis", choptima: "The Choptima rebreather" };
+---
+<Base title="Learn from John Bentley's videos | Barefoot dive apps" description="Videos by dive instructor John Bentley on dive planning, gas blending, and the Choptima rebreather.">
+  <div class="section wrap prose">
+    <h1>Learn from John Bentley's videos</h1>
+    <p class="lead">John teaches technical diving in South Florida. These videos from his YouTube channel cover the same subjects as the apps.</p>
+    <p>John made them to add to in-person training, not to replace it. He says to check the manufacturer's recommendations before you use or change equipment.</p>
+    {apps.map((app) => (
+      <section>
+        <h2>{topics[app.slug]}</h2>
+        <p>The app for this subject is <a href={`/${app.slug}/`}>{app.name}</a>.</p>
+        <ul class="videos">
+          {videos[app.slug].map((video) => (
+            <li>
+              <a href={`https://www.youtube.com/watch?v=${video.id}`}>{video.title}</a>
+              <span>{video.about}</span>
+              <span class="when">{video.length} long, {video.year}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <h2>More from John</h2>
+    <p>His <a href="https://www.youtube.com/@barefootbentley/videos">YouTube channel</a> has more than 100 videos. He also writes <a href="https://barefootbentley.com/resources/">articles</a> and <a href="https://barefootbentley.com/">teaches courses</a>. Read about <a href="/inspiration/">how his teaching led to the apps</a>.</p>
+    <p class="notice">The videos are John's own. He has no official association with the apps. {apps.find((app) => app.slug === "choptima")?.notice}</p>
+  </div>
+</Base>
