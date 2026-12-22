@@ -15,7 +15,11 @@ concurrency:
 
 jobs:
   site:
-    name: Site checks
+    name: Site checks (${{ matrix.v }})
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [old, new]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,7 +32,7 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
       # The runner image ships Google Chrome, so nothing is downloaded.
-      - run: npx playwright test diagnose --project=chromium -g diagnose --repeat-each=60 --workers=4 --reporter=line | grep -E 'DIAG|passed|failed|Error'
+      - run: npx playwright test diag-${{ matrix.v }} --project=chromium -g 'still loading' --repeat-each=60 --workers=2 --reporter=line | grep -E 'passed|failed$|navigation to finish'
         env:
           PLAYWRIGHT_CHROME_EXECUTABLE: /usr/bin/google-chrome
       - run: npm run check:deploy

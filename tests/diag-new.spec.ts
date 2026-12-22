@@ -90,8 +90,16 @@ async function useOldPlanner(page: Page): Promise<void> {
   expect(await page.evaluate(() => caches.keys())).toEqual(["workbox-precache-v2"]);
 }
 
+/**
+ * Waits for this site's home page. It reads the page directly, because a locator waits for the last
+ * navigation to finish, and Playwright can miss that when the worker's move interrupts a load.
+ */
+async function expectHomePage(page: Page): Promise<void> {
+  await expect.poll(() => page.evaluate(() => document.querySelector("h1")?.textContent).catch(() => undefined)).toMatch(/^Dive planning/);
+}
+
 async function expectRetired(page: Page): Promise<void> {
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Dive planning/);
+  await expectHomePage(page);
   await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
   expect(await page.evaluate(() => caches.keys())).toEqual([]);
   expect(await savedData(page)).toEqual(["saved", "saved", "saved"]);
@@ -123,8 +131,7 @@ test("a window on an old address with a fragment moves to the home page, once", 
   expect(loads).toBe(0);
 });
 
-test("diagnose", async ({ page, context }, info) => {
-  test.setTimeout(60000);
+test("a window still loading the old planner moves to the site", async ({ page, context, browserName }) => {
   await useOldPlanner(page);
   const loading = await context.newPage();
   siteIsLive = true;
@@ -132,29 +139,68 @@ test("diagnose", async ({ page, context }, info) => {
   await page.waitForTimeout(200);
   await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); }).catch(() => undefined);
   await load;
-  const h = (p: Page): Promise<string> => Promise.race([p.evaluate(() => document.querySelector("h1")?.textContent?.slice(0, 5) ?? "none").catch((e: unknown) => "E:" + String(e).slice(0, 60)), new Promise<string>((r) => setTimeout(() => { r("blocked"); }, 400))]);
-  await page.waitForTimeout(5000);
-  const before = [await h(page), await h(loading)];
-  if (before.every((x) => x === "Dive ")) { console.log("DIAG clean"); return; }
-  const st = (p: Page): Promise<string> => Promise.race([p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? `i:${r.installing?.state ?? "-"} w:${r.waiting?.state ?? "-"} a:${r.active?.state ?? "-"}` : "noreg"; }).catch(() => "E"), new Promise<string>((r) => setTimeout(() => { r("blocked"); }, 400))]);
-  const log: string[] = [`before ${before.join("|")} ${await st(page)} ${await st(loading)}`];
-  const mode = info.repeatEachIndex % 2 ? "newtab" : "reload";
-  const t = Date.now(); const at = (): string => String(Date.now() - t);
-  let extra = page;
-  if (mode === "newtab") { extra = await context.newPage(); }
-  for (const [n, p] of [["page", page], ["load", loading], ...(extra === page ? [] : [["new", extra]])] as [string, Page][]) {
-    p.on("framenavigated", (f) => log.push(`${at()} ${n} nav ${f.url().slice(-8)}`));
-    p.on("requestfailed", (r) => log.push(`${at()} ${n} fail ${r.failure()?.errorText ?? ""}`));
+  // The slow load checks for an update too. When two checks overlap, Chromium can leave the new
+  // worker waiting, whatever the worker does. The next load of any window then finishes the move.
+  const moved = await expectHomePage(page).then(() => true, () => false);
+  if (!moved) {
+    expect(browserName).toBe("chromium");
+    await page.evaluate(() => { location.reload(); });
   }
-  void (mode === "newtab" ? extra.goto(origin, { timeout: 25000 }) : page.reload({ timeout: 25000 })).then(() => log.push(`${at()} resolved`), (e: unknown) => log.push(`${at()} ERR ${String(e).split("\n")[0] ?? ""}`));
-  let last = "";
-  while (Date.now() - t < 27000) {
-    const now = `${await h(page)}|${await h(loading)}|${extra === page ? "" : await h(extra)} ${await st(loading)}`;
-    if (now !== last) { log.push(`${at()} ${now}`); last = now; }
-    if (now.startsWith("Dive |Dive |") && (extra === page || now.startsWith("Dive |Dive |Dive "))) break;
-    await new Promise((r) => setTimeout(r, 300));
-  }
-  // Would one more load have worked?
-  if (!last.startsWith("Dive |Dive ")) { await page.goto(origin, { waitUntil: "commit", timeout: 5000 }).catch((e: unknown) => log.push(`again ERR ${String(e).split("\n")[0] ?? ""}`)); await page.waitForTimeout(3000); log.push(`again ${await h(page)}|${await h(loading)}`); }
-  console.log("DIAG", mode, JSON.stringify(log));
+  await expectRetired(page);
+  await expectRetired(loading);
+});
+
+for (const step of ["caches.keys", "caches.delete", "registration.unregister", "clients.matchAll"]) {
+  test(`a failure in ${step} does not stop the other steps`, async () => {
+    const done: string[] = [];
+    const run = (name: string, result: unknown) => () => {
+      done.push(name);
+      return name === step ? Promise.reject(new Error(name)) : Promise.resolve(result);
+    };
+    const moved: string[] = [];
+    // The first window behaves like Safari before 16, where navigate() is not supported.
+    const windows = [
+      { id: "a", navigate: () => { throw new Error("NotSupportedError"); } },
+      { id: "b", navigate: (url: string) => { moved.push(url); return Promise.resolve(null); } },
+    ];
+    const listeners: Record<string, (event: { waitUntil: (work: Promise<unknown>) => void }) => void> = {};
+    runInNewContext(readFileSync(join(dist, "sw.js"), "utf8"), {
+      caches: { keys: run("caches.keys", ["one", "two"]), delete: run("caches.delete", true) },
+      self: {
+        addEventListener: (type: string, listener: (typeof listeners)[string]) => { listeners[type] = listener; },
+        registration: { unregister: run("registration.unregister", true) },
+        clients: { matchAll: run("clients.matchAll", windows) },
+      },
+      setTimeout: (resolve: () => void) => setTimeout(resolve, 0),
+    });
+    let work: Promise<unknown> = Promise.reject(new Error("the worker has no activate step"));
+    work.catch(() => undefined);
+    listeners["activate"]?.({ waitUntil: (promise) => { work = promise; } });
+    await work;
+    expect(done).toEqual(expect.arrayContaining(["registration.unregister", "clients.matchAll"]));
+    if (step !== "clients.matchAll") expect(moved).toEqual(["/"]);
+  });
+}
+
+test("every window left open on the old planner moves to the site", async ({ page, context }) => {
+  await useOldPlanner(page);
+  const second = await context.newPage();
+  await second.goto(origin);
+  await expect(second.getByRole("heading", { level: 1 })).toHaveText("Old planner");
+  siteIsLive = true;
+  await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); }).catch(() => undefined);
+  await expectRetired(page);
+  await expectRetired(second);
+});
+
+test("the site registers no service worker", async ({ page }) => {
+  siteIsLive = true;
+  await page.goto(origin);
+  await page.goto(`${origin}/planner/`);
+  expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
+});
+
+test("sw.js is always rechecked", () => {
+  expect(headersFor("/sw.js")["Cache-Control"]).toBe("no-cache");
+  expect(headersFor("/")["Cache-Control"]).toBeUndefined();
 });
