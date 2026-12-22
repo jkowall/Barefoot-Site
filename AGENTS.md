@@ -30,6 +30,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 - `src/content/news/` is copied from the apps' changelogs by `npm run sync:news`. Run it after an app is released, and never edit the files by hand.
 - The CSP in `public/_headers` blocks inline styles. Never add a `<style>` element, a `style=` attribute (SVGs included), or Astro's image `layout` option. Use `widths` and `sizes`. Keep `build.inlineStylesheets: "never"`.
 - `npm run cards` makes the printable cards in `public/cards/`. Run it when an app's name, summary, address, or notice changes.
+- `npm run og` makes the share images in `public/og/` from the built pages. Run it after a build when a page is added or its heading changes.
 - Fonts are bundled from npm, never loaded from another host.
 - Every page has a canonical link to the apex, because www serves the same pages. Do not redirect www: a browser refuses a redirect when it updates a service worker.
 - `public/sw.js` retires the old planner's service worker. Never remove or redirect it, or let it be cached, for at least 12 months after cutover. The site registers no service worker of its own.

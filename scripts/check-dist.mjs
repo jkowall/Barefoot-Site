@@ -36,6 +36,10 @@ for (const name of files.filter((f) => /\.(html|svg)$/.test(f))) {
     else if (anchor && !readFileSync(target, "utf8").includes(`id="${anchor}"`)) problems.push(`${name}: no #${anchor} on ${url}`);
   }
 }
+for (const name of files.filter((f) => f.endsWith("index.html"))) {
+  const image = /property="og:image" content="https:\/\/barefootdive\.app([^"]+)"/.exec(readFileSync(join(dist, name), "utf8"))?.[1];
+  if (!image || !existsSync(join(dist, image))) problems.push(`${name}: no share image, run npm run og`);
+}
 for (const [name, notices] of Object.entries(required)) {
   const path = join(dist, name);
   const text = existsSync(path) ? decode(readFileSync(path, "utf8")) : "";

@@ -23,6 +23,7 @@ const pages = [
 const { title, description, noindex = false } = Astro.props;
 // www serves the same pages, so every page names the apex as canonical.
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(`/og/${Astro.url.pathname.replaceAll("/", "") || "home"}.jpg`, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -32,7 +33,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e2d42" />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Barefoot dive apps" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <link rel="alternate" type="application/rss+xml" title="Barefoot dive apps releases" href="/news/feed.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
