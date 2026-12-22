@@ -9,16 +9,16 @@ const topics = { planner: "Dive and gas planning", blender: "Gas blending and an
 <Base title="Learn from John Bentley's videos | Barefoot dive apps" description="Videos by dive instructor John Bentley on dive planning, gas blending, and the Choptima rebreather.">
   <PageHero title="Learn from John Bentley's videos" art="cave">John teaches technical diving in South Florida. These videos from his YouTube channel cover the same subjects as the apps.</PageHero>
   <div class="section wrap prose">
-    <p>John made them to add to in-person training, not to replace it. He says to check the manufacturer's recommendations before you use or change equipment.</p>
+    <p>John made these videos to add to in-person training, not to replace it. He says to check the manufacturer's recommendations before you use or change equipment.</p>
     {apps.map((app) => (
       <section>
         <h2>{topics[app.slug]}</h2>
-        <p>The app for this subject is <a href={`/${app.slug}/`}>{app.name}</a>.</p>
+        <p>Related app: <a href={`/${app.slug}/`}>{app.name}</a></p>
         <ul class="videos">
           {videos[app.slug].map((video) => (
             <li>
               <a href={`https://www.youtube.com/watch?v=${video.id}`}>{video.title}</a>
-              <span>{video.about}</span>
+              {video.about && <span>{video.about}</span>}
               <span class="when">{video.length} long, {video.year}</span>
             </li>
           ))}
