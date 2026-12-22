@@ -5,7 +5,7 @@ import { apps } from "../data/apps";
 <Base title="Support | Barefoot dive apps" description="Where to get help with Barefoot Planner, Barefoot Blender, and Barefoot Choptima.">
   <div class="section wrap prose">
     <h1>Support</h1>
-    <p class="lead">Each app has its own place for questions and problem reports.</p>
+    <p class="lead">Choose your app to find help or report a problem.</p>
     {apps.map((app) => {
       const support = app.links.find((link) => link.label === "Support");
       const guide = app.links.find((link) => link.label === "User guide");
@@ -22,8 +22,8 @@ import { apps } from "../data/apps";
     })}
     <p>GitHub issues are public, so leave out personal information. Include the app's version, your device and browser, and the steps that led to the problem.</p>
     <h2>Installing and offline use</h2>
-    <p><a href="/install/">Install the apps</a> has steps for phones and computers, and a check to run before a trip.</p>
+    <p><a href="/install/">Install the apps</a> on your phone or computer, and check that they work offline before a trip.</p>
     <h2>This website</h2>
-    <p><a href="https://github.com/jkowall/Barefoot-Site/issues">Report a problem with the website on GitHub</a>.</p>
+    <p><a href="https://github.com/jkowall/Barefoot-Site/issues">Report a problem with the website on GitHub</a>. If you find a security problem with this website, <a href="https://github.com/jkowall/Barefoot-Site/security/advisories/new">report it privately on GitHub</a>.</p>
   </div>
 </Base>
