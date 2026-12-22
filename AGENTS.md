@@ -29,6 +29,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 - No client JavaScript, no third-party requests, and no embeds. The one exception is Cloudflare Web Analytics, which Cloudflare adds on the live domain, the CSP allows, and `/privacy/` describes.
 - `src/content/news/` is copied from the apps' changelogs by `npm run sync:news`. Run it after an app is released, and never edit the files by hand.
 - The CSP in `public/_headers` blocks inline styles. Never add a `<style>` element, a `style=` attribute (SVGs included), or Astro's image `layout` option. Use `widths` and `sizes`. Keep `build.inlineStylesheets: "never"`.
+- `npm run cards` makes the printable cards in `public/cards/`. Run it when an app's name, summary, address, or notice changes.
 - Fonts are bundled from npm, never loaded from another host.
 - Every page has a canonical link to the apex, because www serves the same pages. Do not redirect www: a browser refuses a redirect when it updates a service worker.
 - `public/sw.js` retires the old planner's service worker. Never remove or redirect it, or let it be cached, for at least 12 months after cutover. The site registers no service worker of its own.
@@ -42,7 +43,7 @@ The website for the Barefoot family of dive apps, planned for barefootdive.app. 
 - Tokens are at the top of `src/styles/global.css`. Take every color from them.
 - Navy sections hold the apps and their buttons. Paper sections hold the reading. The rope from the badge closes each navy section.
 - Headings use Barlow Condensed, close to the badge's lower lettering. Text uses IBM Plex Sans.
-- The Barefoot Dive badge (`src/assets/badge.png`) stands for the family. The planner has its own badge, used only in its own app. The badge is unreadable below about 48 px, so the browser tab uses the plain shield in `public/favicon.svg`.
+- The Barefoot Dive badge (`src/assets/badges/family.png`) stands for the family. Each app's own badge appears only on `/shops/` and the printed cards. The badge is unreadable below about 48 px, so the browser tab uses the plain shield in `public/favicon.svg`.
 - Screenshots are real captures with example data, listed in `src/data/images.ts` with their alt text. Recapture them when an app's screens change, and never edit what they show.
 
 ## Verification
